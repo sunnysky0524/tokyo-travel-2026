@@ -1,5 +1,5 @@
-const CACHE='tokyo-guide-v23';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='tokyo-guide-v24';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
     await Promise.allSettled(CORE.map(path=>cache.add(path)));
