@@ -1,8 +1,8 @@
-const CACHE='tokyo-guide-v25';
+const CACHE='tokyo-guide-v26';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
-    await Promise.allSettled(CORE.map(path=>cache.add(path)));
+    await cache.addAll(CORE);
   }));
   self.skipWaiting();
 });
@@ -15,6 +15,7 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
+  if(url.searchParams.has('version-check')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     if(req.mode==='navigate'){
