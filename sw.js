@@ -1,8 +1,8 @@
-const CACHE='tokyo-guide-v30';
+const CACHE='tokyo-guide-v31';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
-    await cache.addAll(CORE);
+    await cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})));
   }));
   self.skipWaiting();
 });
@@ -21,7 +21,7 @@ self.addEventListener('fetch',event=>{
     if(req.mode==='navigate'){
       try{
         const response=await fetch(req);
-        if(response.ok)await cache.put('./index.html',response.clone());
+        // Keep the installed offline snapshot consistent with its scripts.
         return response;
       }catch(e){
         return await cache.match('./index.html')||await cache.match('./')||Response.error();
