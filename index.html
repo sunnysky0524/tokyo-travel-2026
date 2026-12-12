@@ -238,7 +238,7 @@ function foodPhotoCard(f){
  const target='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f[1]+' '+f[3]);
  return '<div class="food-photo-gallery" data-food-name="'+escapeText(f[1])+'"><p class="muted2">📷 讀取餐點照片中…</p></div><a class="food-map-photo-link" href="'+target+'" target="_blank" rel="noopener noreferrer">查看 '+escapeText(f[1])+' 在 Google Maps 的店家相簿 ↗</a>';
 }
-function render(){nav.innerHTML=tabs.map((t,i)=>i===1?'':'<button data-tab="'+i+'" class="'+(i===active?'on':'')+'">'+t+'</button>').join('');let out='';
+function render(){nav.innerHTML=tabs.map((t,i)=>(i===1||i===2)?'':'<button data-tab="'+i+'" class="'+(i===active?'on':'')+'">'+t+'</button>').join('');let out='';
 if(active===0){
 const titles=['抵達東京・上野','淺草・晴空塔','BIGBANG 東京巨蛋','原宿・澀谷','上野・秋葉原','哈利波特影城・新宿','最後採買・返台'];
 const headerCard=(day===6?'<div class="section"><h2>📦 取藥（優先事項）</h2><p>12/18 取猛建樂：時間、貨運地址待確認，以取件通知為準。優先取件，必要時取消採買；確認保冷及攜帶文件，目標 17:10 前抵達成田。</p></div>':'')+'<details class="section trip-fold"><summary>📷 '+titles[day]+'｜照片與行程提醒</summary>'+photo(pics[day])+'<p class="warn">'+notes[day]+'</p></details>';
