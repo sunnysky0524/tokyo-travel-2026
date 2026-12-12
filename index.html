@@ -89,7 +89,7 @@ const places=[
 [['19:00','抵達成田 T2','入境、領行李','Narita Airport Terminal 2'],['20:30','Skyliner 往京成上野','約 41 分鐘，依實際班次','Keisei Ueno Station'],['21:30','飯店入住・晚餐','京成上野站正面口出站，往阿美橫町方向步行約 6–10 分鐘；拖行李預留 10–15 分鐘，不需轉車','Hotel Sardonyx Ueno']],
 [['09:30','淺草雷門','銀座線至淺草','Kaminarimon'],['10:30','仲見世・淺草寺','散步參拜','Sensoji Temple'],['13:30','東京晴空塔','東武晴空塔線約 3 分鐘','Tokyo Skytree']],
 [['15:30','東京巨蛋入場準備','16:00 開場；後樂園站 2 號出口步行前往，或上野御徒町搭大江戶線至春日站 6 號出口','Tokyo Dome'],['18:00','BIGBANG 演唱會','BIGBANG XX : COSMOS｜S 指定席 2 張；AnyPASS 電子票，散場留意人潮','Tokyo Dome']],
-[['09:30','原宿・竹下通','JR 山手線至原宿','Takeshita Street'],['12:00','表參道午餐・逛街','步行或地鐵','Omotesando'],['14:30','澀谷散步','澀谷十字路口','Shibuya Scramble Crossing'],['15:40','SHIBUYA SKY','已購票：15:40–15:59 入場，2 人 ¥6,800','SHIBUYA SKY']],
+[['11:00','原宿・竹下通','JR 山手線至原宿，逛街後自由午餐','Takeshita Street'],['13:30','澀谷購物・十字路口','自由逛街，15:15 前往展望台入口','Shibuya Scramble Crossing'],['15:40','SHIBUYA SKY','已購票：15:40–15:59 入場，2 人 ¥6,800','SHIBUYA SKY']],
 [['10:00','自由活動・早餐','睡晚一點，飯店附近吃早餐，依體力出發','Hotel Sardonyx Ueno'],['12:00','阿美橫町','美食、藥妝、伴手禮','Ameyoko Shopping District'],['15:00','秋葉原','JR 御徒町→秋葉原一站','Akihabara']],
 [['11:00','哈利波特影城','建議09:00前後出發：上野御徒町搭都營大江戶線往光丘方向，豐島園站下車步行至影城；入場時間以票券為準，預留4–5小時','Warner Bros Studio Tour Tokyo'],['17:00','新宿（彈性）','影城結束後依體力前往新宿逛街、晚餐，或直接回上野飯店','Shinjuku Station']],
 [['09:45','退房・行李寄放','以飯店規定為準','Hotel Sardonyx Ueno'],['11:00','上野最後採買','保留回飯店取行李時間','Ameyoko Shopping District'],['15:15','前往京成上野','預留取行李與車站步行','Keisei Ueno Station'],['16:00','Skyliner 往成田','此為建議時段，須查班次','Narita Airport Terminal 2'],['20:10','返台班機','提早辦理報到','Narita Airport Terminal 2']]
@@ -99,7 +99,7 @@ const transport=[
 [['成田 T2','京成上野','Skyliner 約 41 分，兩人來回票已購，需兌換指定席','Narita Airport Terminal 2','Keisei Ueno Station']],
 [['上野廣小路','淺草','東京 Metro 銀座線，約 7–10 分','Ueno-hirokoji Station','Asakusa Station'],['淺草','東京晴空塔','東武晴空塔線約 3 分，或步行約 20–30 分','Asakusa Station','Tokyo Skytree']],
 [['上野御徒町','春日','都營大江戶線約 5 分；步行至東京巨蛋','Ueno-okachimachi Station','Kasuga Station']],
-[['御徒町','原宿','JR 山手線，約 30 分','Okachimachi Station','Harajuku Station'],['表參道','澀谷','步行約 15–25 分或地鐵','Omotesando','Shibuya Station']],
+[['御徒町','原宿','JR 山手線，約 30 分','Okachimachi Station','Harajuku Station'],['原宿','澀谷','JR 山手線往澀谷方向一站','Harajuku Station','Shibuya Station']],
 [['御徒町','秋葉原','JR 山手線或京濱東北線一站約 2 分','Okachimachi Station','Akihabara Station']],
 [['上野御徒町','豐島園','都營大江戶線往光丘，直達約 40–45 分','Ueno-okachimachi Station','Toshimaen Station']],
 [['京成上野','成田 T2','Skyliner 約 41 分；請提前確認班次','Keisei Ueno Station','Narita Airport Terminal 2']]
@@ -115,13 +115,13 @@ function map(q){return 'https://www.google.com/maps/search/?api=1&query='+encode
 function route(a,b,mode='transit'){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode}
 function a(url,label,alt=false){return '<a class="action '+(alt?'alt':'')+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'}
 function daysBar(){const icons=['🛬','⛩️','🎤','🌆','🛍️','🪄','✈️'],labels=['抵達','淺草','巨蛋','澀谷','秋葉原','影城','返台'];return '<div class="daybuttons day-circles" aria-label="每日行程切換">'+places.map((_,i)=>'<button type="button" data-day="'+i+'" aria-pressed="'+(i===day?'true':'false')+'" class="'+(i===day?'on':'')+'"><span class="day-number">D'+(i+1)+'</span><span class="day-circle">'+icons[i]+'</span><span class="day-label">'+labels[i]+'</span><small>12/'+(12+i)+'</small></button>').join('')+'</div>'}
-const stopPhotos=[[["成田機場","Narita International Airport","Narita International Airport"],["Skyliner","Keisei Skyliner","Keisei Skyliner"],["上野飯店","Ueno Tokyo","Ueno Station"]],[["雷門","Kaminarimon","Kaminarimon"],["仲見世與淺草寺","Sensoji temple, Asakusa, Tokyo, Japan.jpg","Sensoji"],["東京晴空塔","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg","Tokyo Skytree"]],[["東京巨蛋","Tokyo Dome","Tokyo Dome"],["演唱會","Tokyo Dome","Tokyo Dome"]],[["竹下通","Takeshita Street","Takeshita Street"],["表參道","Omotesando","Omotesando"],["澀谷十字路口","Shibuya Crossing","Shibuya Crossing"],["SHIBUYA SKY","Shibuya Sky","Shibuya Sky"]],[["上野飯店周邊","Ueno Station","Ueno Station"],["阿美橫町","Ameya Yokocho","Ameyoko"],["秋葉原","Akihabara","Akihabara"]],[["哈利波特影城","Warner Bros Studio Tour Tokyo","Warner Bros Studio Tour Tokyo"],["新宿","Shinjuku","Shinjuku"]],[["飯店退房","Ueno Tokyo","Ueno Station"],["上野採買","Ameyoko","Ameyoko"],["京成上野","Keisei Ueno Station","Keisei Ueno"],["Skyliner","Keisei Skyliner","Keisei Skyliner"],["成田機場","Narita International Airport","Narita Airport"]]];
-const photoFiles=[["Narita International Airport Terminal 2","Keisei Skyliner","Ueno Station"],["Kaminarimon (Fūraijinmon) at Sensōji in Asakusa, Tokyo, 2019 - 412.jpg","Asakusa Nakamise 2021-12 ac.jpg","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg"],["Tokyo Dome (December 24, 2024).jpg","Tokyo Dome (December 24, 2024).jpg"],["Takeshita Street","Omotesando Avenue at sunset from pedestrian bridge, Jingumae, Shibuya, Tokyo","Shibuya Crossing","Shibuya Crossing"],["Ueno Station","Ameya Yokocho","Akihabara Main Street.jpg"],["Warner Bros Studio Tour Tokyo","Shinjuku Station"],["Ueno Station","Ameya Yokocho","Keisei Ueno Station","Keisei Skyliner","Narita International Airport Terminal 2"]];const verifiedPhotos=["Tokyo Dome (December 24, 2024).jpg","Akihabara Main Street.jpg","Kaminarimon (Fūraijinmon) at Sensōji in Asakusa, Tokyo, 2019 - 412.jpg","Asakusa Nakamise 2021-12 ac.jpg","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg"];function imageUrl(name){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name)+'?width=900'}function photoLookup(name){return 'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(name)+'&title=Special:MediaSearch&type=image'}function stopPhoto(d,i){const info=stopPhotos[d]&&stopPhotos[d][i];if(!info)return '';const name=photoFiles[d]&&photoFiles[d][i]||info[2];const verified=verifiedPhotos.includes(name);return '<div class="stop-photo-wrap">'+(verified?'<img class="stop-photo" loading="lazy" alt="'+info[0]+'實景照片" src="'+imageUrl(name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+'<a class="photo-placeholder" '+(verified?'hidden':'')+' target="_blank" rel="noopener noreferrer" href="'+photoLookup(name)+'" style="display:block;text-decoration:none;color:inherit">📷 '+info[0]+'<p>點此開啟景點實景照片搜尋 ↗</p></a><a class="photo-source" target="_blank" rel="noopener noreferrer" href="'+photoLookup(name)+'">查看景點實景照片 ↗</a></div>'}
-const jpStops=[[["空港第2ビル駅（成田空港第2・第3ターミナル）","千葉県成田市古込1-1"],["京成上野駅","東京都台東区上野公園1-60"],["ホテル サードニクス上野","東京都台東区上野6-6-7"]],[["雷門","東京都台東区浅草2-3-1"],["浅草寺・仲見世通り","東京都台東区浅草2-3-1"],["東京スカイツリー","東京都墨田区押上1-1-2"]],[["東京ドーム","東京都文京区後楽1-3-61"],["東京ドーム","東京都文京区後楽1-3-61"]],[["竹下通り","東京都渋谷区神宮前1"],["表参道","東京都渋谷区神宮前"],["渋谷スクランブル交差点","東京都渋谷区渋谷2丁目（交差点名で検索）"],["SHIBUYA SKY","東京都渋谷区渋谷2-24-12"]],[["ホテル サードニクス上野","東京都台東区上野6-6-7"],["アメ横商店街","東京都台東区上野"],["秋葉原電気街","東京都千代田区外神田"]],[["ワーナー ブラザース スタジオツアー東京","東京都練馬区春日町1-1-7"],["新宿駅","東京都新宿区新宿3"]],[["ホテル サードニクス上野","東京都台東区上野6-6-7"],["アメ横商店街","東京都台東区上野"],["京成上野駅","東京都台東区上野公園1-60"],["京成上野駅","東京都台東区上野公園1-60"],["空港第2ビル駅（成田空港第2・第3ターミナル）","千葉県成田市古込1-1"]]];
+const stopPhotos=[[["成田機場","Narita International Airport","Narita International Airport"],["Skyliner","Keisei Skyliner","Keisei Skyliner"],["上野飯店","Ueno Tokyo","Ueno Station"]],[["雷門","Kaminarimon","Kaminarimon"],["仲見世與淺草寺","Sensoji temple, Asakusa, Tokyo, Japan.jpg","Sensoji"],["東京晴空塔","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg","Tokyo Skytree"]],[["東京巨蛋","Tokyo Dome","Tokyo Dome"],["演唱會","Tokyo Dome","Tokyo Dome"]],[["竹下通","Takeshita Street","Takeshita Street"],["澀谷十字路口","Shibuya Crossing","Shibuya Crossing"],["SHIBUYA SKY","Shibuya Sky","Shibuya Sky"]],[["上野飯店周邊","Ueno Station","Ueno Station"],["阿美橫町","Ameya Yokocho","Ameyoko"],["秋葉原","Akihabara","Akihabara"]],[["哈利波特影城","Warner Bros Studio Tour Tokyo","Warner Bros Studio Tour Tokyo"],["新宿","Shinjuku","Shinjuku"]],[["飯店退房","Ueno Tokyo","Ueno Station"],["上野採買","Ameyoko","Ameyoko"],["京成上野","Keisei Ueno Station","Keisei Ueno"],["Skyliner","Keisei Skyliner","Keisei Skyliner"],["成田機場","Narita International Airport","Narita Airport"]]];
+const photoFiles=[["Narita International Airport Terminal 2","Keisei Skyliner","Ueno Station"],["Kaminarimon (Fūraijinmon) at Sensōji in Asakusa, Tokyo, 2019 - 412.jpg","Asakusa Nakamise 2021-12 ac.jpg","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg"],["Tokyo Dome (December 24, 2024).jpg","Tokyo Dome (December 24, 2024).jpg"],["Takeshita Street","Shibuya Crossing","Shibuya Crossing"],["Ueno Station","Ameya Yokocho","Akihabara Main Street.jpg"],["Warner Bros Studio Tour Tokyo","Shinjuku Station"],["Ueno Station","Ameya Yokocho","Keisei Ueno Station","Keisei Skyliner","Narita International Airport Terminal 2"]];const verifiedPhotos=["Tokyo Dome (December 24, 2024).jpg","Akihabara Main Street.jpg","Kaminarimon (Fūraijinmon) at Sensōji in Asakusa, Tokyo, 2019 - 412.jpg","Asakusa Nakamise 2021-12 ac.jpg","Tokyo Skytree as seen from Sensoji in Tokyo, 2019 - 475.jpg"];function imageUrl(name){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name)+'?width=900'}function photoLookup(name){return 'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(name)+'&title=Special:MediaSearch&type=image'}function stopPhoto(d,i){const info=stopPhotos[d]&&stopPhotos[d][i];if(!info)return '';const name=photoFiles[d]&&photoFiles[d][i]||info[2];const verified=verifiedPhotos.includes(name);return '<div class="stop-photo-wrap">'+(verified?'<img class="stop-photo" loading="lazy" alt="'+info[0]+'實景照片" src="'+imageUrl(name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+'<a class="photo-placeholder" '+(verified?'hidden':'')+' target="_blank" rel="noopener noreferrer" href="'+photoLookup(name)+'" style="display:block;text-decoration:none;color:inherit">📷 '+info[0]+'<p>點此開啟景點實景照片搜尋 ↗</p></a><a class="photo-source" target="_blank" rel="noopener noreferrer" href="'+photoLookup(name)+'">查看景點實景照片 ↗</a></div>'}
+const jpStops=[[["空港第2ビル駅（成田空港第2・第3ターミナル）","千葉県成田市古込1-1"],["京成上野駅","東京都台東区上野公園1-60"],["ホテル サードニクス上野","東京都台東区上野6-6-7"]],[["雷門","東京都台東区浅草2-3-1"],["浅草寺・仲見世通り","東京都台東区浅草2-3-1"],["東京スカイツリー","東京都墨田区押上1-1-2"]],[["東京ドーム","東京都文京区後楽1-3-61"],["東京ドーム","東京都文京区後楽1-3-61"]],[["竹下通り","東京都渋谷区神宮前1"],["渋谷スクランブル交差点","東京都渋谷区渋谷2丁目（交差点名で検索）"],["SHIBUYA SKY","東京都渋谷区渋谷2-24-12"]],[["ホテル サードニクス上野","東京都台東区上野6-6-7"],["アメ横商店街","東京都台東区上野"],["秋葉原電気街","東京都千代田区外神田"]],[["ワーナー ブラザース スタジオツアー東京","東京都練馬区春日町1-1-7"],["新宿駅","東京都新宿区新宿3"]],[["ホテル サードニクス上野","東京都台東区上野6-6-7"],["アメ横商店街","東京都台東区上野"],["京成上野駅","東京都台東区上野公園1-60"],["京成上野駅","東京都台東区上野公園1-60"],["空港第2ビル駅（成田空港第2・第3ターミナル）","千葉県成田市古込1-1"]]];
 function copyJapanese(d,i){const x=jpStops[d]?.[i];if(!x)return;const value=x[0]+'\\n'+x[1];if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value.replace('\\n','\n')).then(()=>alert('已複製日文名稱與地址')).catch(()=>prompt('請長按複製',value))}else prompt('請長按複製',value)}
 function jpInfo(d,i){const x=jpStops[d]?.[i];return x?'<div class="jp-info"><b lang="ja">'+x[0]+'</b><p lang="ja">'+x[1]+'</p><button type="button" data-copy-jp="'+d+'-'+i+'">複製日文名稱／地址</button><p class="muted2">車站與區域地址僅供辨識，請以景點名稱開啟地圖確認實際入口。</p></div>':''}
 const HOTEL='Hotel Sardonyx Ueno, 6-6-7 Ueno, Taito City, Tokyo';
-const estimates=[['機場入境與行李','抵達 19:00 後預留約 60–120 分鐘；20:30 Skyliner 不保證趕得上'],['淺草→晴空塔','步行約 20–30 分鐘，另留拍照與購物時間'],['東京巨蛋','開演前建議預留至少 60–90 分鐘；散場人潮可能延長返程'],['澀谷／SHIBUYA SKY','原宿→表參道→澀谷需步行及逛街時間；15:40–15:59 已購票'],['上野→秋葉原','逛街停留時間彈性，勿只按列車車程估算'],['哈利波特影城','11:00 入場，建議提前 30 分鐘抵達；建議09:00前後出發，請核對實際路線'],['回程機場','20:10 起飛，建議 17:10 左右抵達成田 T2；Skyliner 班次須核對']];
+const estimates=[['機場入境與行李','抵達 19:00 後預留約 60–120 分鐘；20:30 Skyliner 不保證趕得上'],['淺草→晴空塔','步行約 20–30 分鐘，另留拍照與購物時間'],['東京巨蛋','開演前建議預留至少 60–90 分鐘；散場人潮可能延長返程'],['澀谷／SHIBUYA SKY','原宿→澀谷搭 JR 一站，預留逛街及報到時間；15:40–15:59 已購票'],['上野→秋葉原','逛街停留時間彈性，勿只按列車車程估算'],['哈利波特影城','11:00 入場，建議提前 30 分鐘抵達；建議09:00前後出發，請核對實際路線'],['回程機場','20:10 起飛，建議 17:10 左右抵達成田 T2；Skyliner 班次須核對']];
 const fares=[['Skyliner 京成上野↔成田 T2','單程約 ¥2,500–2,700／人，含特急費；不等於一般地鐵票價'],['東京 Metro／都營／JR 短程','常見單段約 ¥150–350／人，跨公司或長距離可能更高']];
 const dayFares=[['Skyliner 約 ¥2,500–2,700'],['銀座線＋東武線／步行：約 ¥200–600'],['大江戶線往返：約 ¥400–700'],['JR＋地鐵：約 ¥400–900'],['JR 短程：約 ¥150–350'],['JR＋西武線＋市區交通：約 ¥700–1,300'],['Skyliner 約 ¥2,500–2,700']];
 
@@ -129,7 +129,7 @@ const holidayStops=[
  [],
  [{name:'晴空塔夢幻聖誕市集',where:'晴空塔 4F Sky Arena',when:'12/13 晴空塔下午／傍晚',hint:'與晴空塔同一地點；可在逛完 Solamachi 後順路看燈飾。',map:'Tokyo Skytree Sky Arena'}],
  [],
- [{name:'表參道聖誕燈飾／Dior 裝置',where:'表參道・神宮前交叉口周邊',when:'12/15 原宿、表參道',hint:'白天可順路看裝置；街道燈飾通常要天黑才明顯，別為此錯過 SHIBUYA SKY 入場。',map:'Omotesando Tokyo'},{name:'青之洞窟 SHIBUYA',where:'代代木公園櫸木大道一帶',when:'12/15 SHIBUYA SKY 後（彈性）',hint:'從澀谷需額外步行，視體力與當日點燈時間決定。',map:'Shibuya Blue Cave Illumination Yoyogi Park'}],
+ [{name:'青之洞窟 SHIBUYA',where:'代代木公園櫸木大道一帶',when:'12/15 SHIBUYA SKY 後（彈性）',hint:'從澀谷需額外步行，視體力與當日點燈時間決定。',map:'Shibuya Blue Cave Illumination Yoyogi Park'}],
  [],
  [{name:'新宿南口冬季燈飾',where:'新宿 Southern Terrace 周邊',when:'12/17 影城後新宿（彈性）',hint:'影城結束後若還有體力，再去新宿南口散步拍照。',map:'Shinjuku Southern Terrace'}],
  []
@@ -142,7 +142,7 @@ const transitGuide=[
 ['成田空港第2・第3ターミナル駅（空港第2ビル駅）→ 京成上野駅','入境領行李後，跟隨「鉄道／Railways」至京成電鐵空港第2ビル駅；使用已購買的兩人 Klook Skyliner 來回票依憑證換取或確認指定席，搭往京成上野方向，勿重複購票。抵達京成上野後步行至飯店。','Skyliner 為京成特急，與一般 Metro 地鐵不同；確認最後班次與售票處。'],
 ['上野駅／上野広小路駅 → 浅草駅 → とうきょうスカイツリー駅','銀座線（東京メトロ銀座線）往浅草方向至浅草駅；淺草寺可依「雷門方面」出口指標步行。晴空塔可步行，或從東武浅草駅搭東武スカイツリーライン至とうきょうスカイツリー駅。','銀座線與東武線不同公司；轉乘與出口以當日站內標示為準。'],
 ['上野御徒町駅 → 春日駅／後楽園駅 → 東京ドーム','從上野御徒町駅搭都営大江戸線至春日駅，依「東京ドーム方面」及春日駅 A6 出口標示步行；也可由後楽園駅（東京メトロ丸ノ内線／南北線）2 號出口前往。','春日駅 A6 與後楽園駅 2 號出口是不同車站出口；演唱會散場先看人潮與站內管制。'],
-['御徒町駅 → 原宿駅 → 表参道 → 渋谷駅','JR山手線往池袋・新宿方向至原宿駅；竹下通可由竹下口前往。表參道步行逛街後到澀谷；不想走路可用東京 Metro 副都心線／千代田線等依實際起點規劃。','SHIBUYA SKY 位於渋谷スクランブルスクエア，需預留大樓入口、電梯與驗票時間。'],
+['御徒町駅 → 原宿駅 → 渋谷駅','JR山手線往池袋・新宿方向至原宿駅；竹下通可由竹下口前往。原宿逛街後搭 JR 山手線往澀谷方向一站。','SHIBUYA SKY 位於渋谷スクランブルスクエア，需預留大樓入口、電梯與驗票時間。'],
 ['御徒町駅 → 秋葉原駅','JR山手線或京浜東北線，御徒町駅至秋葉原駅一站；依欲逛的區域選擇電気街口或中央改札。','電車站出口依實際店家位置選擇。'],
 ['上野御徒町駅 → 豊島園駅 → スタジオツアー東京','都營大江戶線往光丘方向直達豊島園駅，A2 出口後按影城指標步行。','使用 Suica，不需轉車。11:00 入場請提早抵達。'],
 ['京成上野駅 → 空港第2ビル駅（成田第2ターミナル）','從京成上野駅依已購買的 Klook 來回票及回程兌換券確認指定席，搭往成田空港方向，於空港第2ビル駅下車，依「Terminal 2／第2ターミナル」指標前往星宇航空報到區。','20:10 起飛，建議約 17:10 前抵達 T2；實際班次與報到櫃檯以官方公告為準。']
@@ -159,7 +159,7 @@ const suicaRideDays=[
 ['上野御徒町 → 東京巨蛋','💗 都營大江戶線 E｜Suica','上野御徒町 E09 → 春日 E07','從飯店附近走到「上野御徒町站」，找都營大江戶線 E 標誌。','搭往春日方向，確認先到「本郷三丁目 E08」，再下一站「春日 E07」，共兩站。','跟著「東京ドーム方面」指標步行；演唱會當天出口可能管制。','刷 Suica 進、出站。','Ueno-okachimachi Station','Tokyo Dome','transit','BIGBANG 12/14 16:00 開場、18:00 開演。散場依工作人員指示疏散。']],
 [
 ['御徒町 → 原宿','🟢 JR 山手線 JY｜Suica','御徒町駅 → 原宿駅','找 JR 御徒町站及綠色山手線指標。','搭外回り往池袋、新宿方向，確認列車沿線到原宿，不必轉車。','原宿站找「竹下口」，前往竹下通。','JR 也能用 Suica 進出站。','Okachimachi Station','Harajuku Station','transit','以現場顯示及即時導航確認班次。'],
-['表參道 → 澀谷','🚶 步行優先｜Suica 備選','表参道 → 渋谷','在表參道逛街後沿道路往澀谷走，約 15–25 分鐘，依當前位置而定。','不想走路時開即時導航找最近的地鐵入口、搭車方向。','SHIBUYA SKY 位於 Shibuya Scramble Square。','步行免費；搭地鐵刷 Suica。','Omotesando Tokyo','Shibuya Scramble Square','walking','你已購買 15:40–15:59 入場票，記得預留找入口和搭電梯時間。']],
+['原宿 → 澀谷','🟢 JR 山手線｜Suica','原宿 → 渋谷','原宿站搭 JR 山手線往澀谷方向一站。','依現場月台指示搭車。','SHIBUYA SKY 位於 Shibuya Scramble Square。','刷 Suica 進出站。','Harajuku Station','Shibuya Scramble Square','transit','你已購買 15:40–15:59 入場票，記得預留找入口和搭電梯時間。']],
 [
 ['御徒町 → 秋葉原','🟢 JR 山手線／京濱東北線｜Suica','御徒町駅 → 秋葉原駅','前往 JR 御徒町站，找往東京、品川方向且停秋葉原的列車。','往秋葉原搭一站就下車，不用轉乘。','要逛電器街可找「電気街口」。','刷 Suica 進、出站。','Okachimachi Station','Akihabara Station','transit','依實際要去的店鋪選出口。']],
 [
@@ -194,7 +194,7 @@ const legPlans=[
 [{min:60,stay:35,label:'入境、領行李與前往車站'},{min:55,stay:20,label:'Skyliner 車程、候車與出站'}],
 [{min:30,stay:50,label:'雷門至淺草寺步行／逛街'},{min:30,stay:90,label:'淺草至晴空塔步行或搭車'}],
 [{min:20,stay:60,label:'上野至東京巨蛋交通與入場'},{min:0,stay:0,label:'BIGBANG 18:00 開演（16:00 開場）'}],
-[{min:30,stay:90,label:'原宿至表參道步行／購物'},{min:25,stay:70,label:'表參道至澀谷移動'},{min:15,stay:45,label:'澀谷至展望台報到'}],
+[{min:20,stay:100,label:'原宿購物、午餐及前往澀谷'},{min:15,stay:45,label:'澀谷至展望台報到'}],
 [{min:10,stay:60,label:'飯店附近早餐至阿美橫町'},{min:20,stay:90,label:'御徒町至秋葉原及步行'}],
 [{min:45,stay:240,label:'影城參觀至少約 4 小時及轉乘'}],
 [{min:15,stay:30,label:'退房與前往阿美橫町'},{min:20,stay:120,label:'採買、回飯店取行李及到京成上野'},{min:50,stay:15,label:'Skyliner 候車與車程'},{min:0,stay:0,label:'航班報到與安檢'}]
@@ -240,7 +240,7 @@ function foodPhotoCard(f){
 }
 function render(){nav.innerHTML=tabs.map((t,i)=>i===1?'':'<button data-tab="'+i+'" class="'+(i===active?'on':'')+'">'+t+'</button>').join('');let out='';
 if(active===0){
-const titles=['抵達東京・上野','淺草・晴空塔','BIGBANG 東京巨蛋','原宿・表參道・澀谷','上野・秋葉原','哈利波特影城・新宿','最後採買・返台'];
+const titles=['抵達東京・上野','淺草・晴空塔','BIGBANG 東京巨蛋','原宿・澀谷','上野・秋葉原','哈利波特影城・新宿','最後採買・返台'];
 const headerCard='<details class="section trip-fold"><summary>📷 '+titles[day]+'｜照片與行程提醒</summary>'+photo(pics[day])+'<p class="warn">'+notes[day]+'</p></details>';
 
 const flightCard=day===0?'<div class="flight-card"><b>✈️ 12/12 去程｜星宇 JX804（經濟艙）</b><p><strong>15:00 桃園 T1 起飛 → 19:00 成田 T2 抵達</strong></p><p class="muted2">台灣時間 15:00／日本時間 19:00（時差 1 小時）</p><p class="muted2">建議約 12:00 前抵達桃園機場辦理報到；實際截止時間依航空公司規定。</p></div>':day===6?'<div class="flight-card"><b>✈️ 12/18 回程｜星宇 JX805（豪華經濟艙）</b><p><strong>20:10 成田 T2 起飛 → 23:20 桃園 T1 抵達</strong></p><p class="muted2">日本時間 20:10／台灣時間 23:20（時差 1 小時）</p><p class="muted2">建議約 17:10 前抵達成田機場，保留報到、安檢及出境時間。</p></div>':'';
@@ -254,7 +254,7 @@ const foodDays=[
 {title:'12/12（六）｜抵達上野',areas:['上野'],tip:'晚上抵達，先以飯店附近、營業時間較晚的店為主。'},
 {title:'12/13（日）｜淺草・晴空塔',areas:['淺草','晴空塔'],tip:'淺草午餐、晴空塔晚餐可二選一。'},
 {title:'12/14（一）｜東京巨蛋演唱會',areas:['東京巨蛋'],tip:'東京巨蛋附近，建議演唱會前用餐。'},
-{title:'12/15（二）｜原宿・表參道・澀谷',areas:['原宿','澀谷'],tip:'原宿午餐、澀谷晚餐順路；表參道可依當天逛街狀況選擇。'},
+{title:'12/15（二）｜原宿・澀谷',areas:['原宿','澀谷'],tip:'原宿午餐、澀谷晚餐順路。'},
 {title:'12/16（三）｜上野・阿美橫町・秋葉原',areas:['上野','秋葉原','淺草橋'],tip:'上野、御徒町、秋葉原與淺草橋可搭配安排。'},
 {title:'12/17（四）｜哈利波特影城・新宿',areas:['新宿','池袋'],tip:'影城後以新宿為主；池袋是可選繞路，依當天體力決定。'},
 {title:'12/18（五）｜上野採買・返台',areas:['上野'],tip:'返台前以快速用餐為主，記得預留取行李及前往機場時間。'}
@@ -329,7 +329,7 @@ const routes=[
 [['成田機場 T2','Skyliner（已購票，需確認指定席）','京成上野','Narita Airport Terminal 2','Keisei Ueno Station']],
 [['上野','東京 Metro 銀座線','淺草','Ueno Station','Asakusa Station'],['淺草','東武晴空塔線／步行','東京晴空塔','Asakusa Station','Tokyo Skytree']],
 [['後樂園站','丸之內線／南北線・2 號出口','東京巨蛋','Korakuen Station','Tokyo Dome'],['春日站','大江戶線・6 號出口（上野御徒町直達）','東京巨蛋','Kasuga Station','Tokyo Dome']],
-[['御徒町','JR 山手線','原宿','Okachimachi Station','Harajuku Station'],['表參道','步行／東京 Metro','澀谷','Omotesando','Shibuya Station']],
+[['御徒町','JR 山手線','原宿','Okachimachi Station','Harajuku Station'],['原宿','JR 山手線一站','澀谷','Harajuku Station','Shibuya Station']],
 [['御徒町','JR 山手線一站','秋葉原','Okachimachi Station','Akihabara Station']],
 [['上野御徒町','都營大江戶線','豐島園（影城）','Ueno-okachimachi Station','Toshimaen Station']],
 [['京成上野','Skyliner（已購票，需確認指定席）','成田機場 T2','Keisei Ueno Station','Narita Airport Terminal 2']]
