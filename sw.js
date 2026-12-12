@@ -1,4 +1,4 @@
-const CACHE='tokyo-guide-v38';
+const CACHE='tokyo-guide-v39';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js','./shopping-list.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
