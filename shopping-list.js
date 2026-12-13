@@ -37,6 +37,8 @@ PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/';
 for(const id of ['rec15','rec16','rec17','rec18']){DEFAULT.find(x=>x.id===id).price=638;PRODUCT_PAGES[id]=id==='rec15'||id==='rec16'?'https://www.canmake.com/item/detail/munyutto-highlighter/':'https://www.canmake.com/item/detail/cream-cheek-pearl-type/';}
 Object.assign(DEFAULT.find(x=>x.id==='rec22'),{price:1980,note:'2026新版120ml ¥1980，補充包115ml ¥1870；卸妝用，藥妝店庫存待確認。'});
 PRODUCT_PAGES.rec22='https://fancl-storeapp.jp/jp/cosme/8783/';
+Object.assign(DEFAULT.find(x=>x.id==='jp36'),{jp:'クリアヴェールセッティングパウダー 01',note:'照片確認01色號；透明感定妝、抑制油光。'});
+DEFAULT.push({id:'jp45',category:'彩妝',name:'CANMAKE 光澤蜜粉 01（一般版）',jp:'CANMAKE フェイスパウダー 01 光沢ツヤ肌',price:0,qty:1,bought:false,note:'照片確認01，正式系列名及價格待核對；珠光提亮。',place:'飯店附近／阿美橫町',photoSearch:'CANMAKE 光沢ツヤ肌 フェイスパウダー 01'},{id:'jp46',category:'彩妝',name:'CANMAKE 光澤蜜粉 01 mini',jp:'CANMAKE フェイスパウダー 01 mini',price:0,qty:1,bought:false,note:'照片確認迷你版01；隨身補妝，正式品名及價格待核對。',place:'飯店附近／阿美橫町',photoSearch:'CANMAKE 光沢ツヤ肌 フェイスパウダー 01 mini'});
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
