@@ -15,6 +15,10 @@ Object.assign(PRODUCT_PAGES,{rec14:"https://www.canmake.com/item/",rec15:"https:
 DEFAULT.push({"id":"jp44","category":"保養","name":"Bioré The Face 淨滑泡沫洗面乳（黃色）","jp":"ビオレ ザフェイス 泡洗顔料 スムースクリア","qty":1,"price":0,"bought":false,"photo":"","note":"泡沫洗面乳，清潔油脂與髒污；非卸妝品。","photoSearch":"ビオレ ザフェイス スムースクリア 泡洗顔料","place":"上野阿美橫町藥妝店（庫存待確認）"});
 RECOMMEND.jp44=4;
 PRODUCT_PAGES.jp44='https://www.kao-kirei.com/ja/';
+DEFAULT.find(x=>x.id==='jp44').price=921;
+DEFAULT.push(...[{"id":"rec26","name":"Kiss Me 花漾美姬睫毛膏卸除液 6.6ml","jp":"ヒロインメイク スピーディーマスカラリムーバー","price":924,"note":"卸除防水睫毛膏，@cosme 人氣商品。","category":"保養","qty":1,"bought":false,"photo":"","photoSearch":"ヒロインメイク スピーディーマスカラリムーバー"},{"id":"rec27","name":"Bifesta 眼唇卸妝液 145ml","jp":"ビフェスタ ミセラーアイメイクアップリムーバー","price":836,"note":"卸除眼妝及唇妝，松本清網路含稅參考價。","category":"保養","qty":1,"bought":false,"photo":"","photoSearch":"ビフェスタ ミセラーアイメイクアップリムーバー"},{"id":"rec28","name":"Bioré 淨滑泡沫洗面乳補充包 340ml","jp":"ビオレ ザフェイス スムースクリア つめかえ 340ml","price":1207,"note":"黃色款補充包，松本清非會員網路含稅參考價。","category":"保養","qty":1,"bought":false,"photo":"","photoSearch":"ビオレ ザフェイス スムースクリア つめかえ 340ml"}]);
+Object.assign(RECOMMEND,{rec26:5,rec27:5,rec28:4});
+Object.assign(PRODUCT_PAGES,{jp44:"https://www.kao-kirei.com/ja/item/khg/biore/4901301414380/",rec26:"https://www.isehan.co.jp/heroine/product/care_remover/speedymascararemover/",rec27:"https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4902806314946",rec28:"https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901301414397"});
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
