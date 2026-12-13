@@ -99,6 +99,7 @@ function render(){try{
  if(sortMode==='stars')visible.sort((a,b)=>stars(b)-stars(a));if(sortMode==='low')visible.sort((a,b)=>(+a.price||Infinity)-(+b.price||Infinity));if(sortMode==='high')visible.sort((a,b)=>(+b.price||0)-(+a.price||0));if(sortMode==='missing')visible.sort((a,b)=>Number(a.bought)-Number(b.bought));
  const bought=items.filter(x=>x.bought).length,sum=items.reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0),spent=items.filter(x=>x.bought).reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0);
  host.innerHTML='<h2>🛍️ 我的日本購物清單</h2>'+
+ '<details><summary>商品資料完整度</summary><p class="muted2">參考圖片已設定 '+items.filter(x=>IMAGES[x.id]).length+'/'+items.length+'（不含個人照片；圖片連線狀態未驗證）<br>已填參考單價 '+items.filter(x=>+x.price>0).length+'/'+items.length+'<br>商品參考頁 '+items.filter(x=>PRODUCT_PAGES[x.id]).length+'/'+items.length+'</p></details>'+
  '<p class="muted2">共 '+items.length+' 項／已購買 '+bought+' 項／未購買 '+(items.length-bought)+' 項</p>'+
  '<div class="shop-progress"><div style="width:'+(items.length?100*bought/items.length:0)+'%"></div></div>'+
  '<p class="muted2">清單合計 ¥'+fmt(sum)+'（約 NT$'+fmt(sum*rate())+'）<br>已購合計 ¥'+fmt(spent)+'（約 NT$'+fmt(spent*rate())+'）<br>匯率參考 1日圓≈NT$'+rate().toFixed(3)+'；金額以結帳與信用卡匯率為準。未填單價 ¥0 不代表免費。</p>'+
