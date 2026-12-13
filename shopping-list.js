@@ -12,6 +12,8 @@ const RECOMMEND={"jp43":4,"jp01":4,"jp02":3,"jp03":4,"jp04":4,"jp05":3,"jp06":4,
 const PRODUCT_PAGES={jp41:"https://jp.daisonet.com/products/4550480536439",jp42:"https://jp.daisonet.com/collections/leisure0226"};
 const STORE=(x)=>{if(x.id==='jp07')return ['處方藥：須由醫師評估，不列一般購物地點',''];if(DEFAULT.find(d=>d.id===x.id)?.place){const p=DEFAULT.find(d=>d.id===x.id).place;return [p,p];}if(x.place)return [x.place,x.place];if(['jp41','jp42','jp12'].includes(x.id))return ['多慶屋4F 大創（候選）','ダイソー 多慶屋御徒町店'];if(x.id==='jp23')return ['成田T2 4F MUJI to GO（型號待確認）','MUJI to GO 成田空港第2ターミナル店'];if(x.id==='jp35')return ['成田T2 3F 免稅彩妝（型號及品牌庫存待確認）','Fa-So-La DUTY FREE Cosmetics Perfumery 成田空港第2ターミナル'];if(x.id==='jp40')return ['JR上野站 Ecute 3COINS（庫存待確認）','3COINS エキュート上野'];if(x.category==='零食')return ['唐吉訶德御徒町店／二木菓子（候選）','ドン・キホーテ御徒町店'];return ['松本清阿美橫町二店／御徒町站前店（候選）','マツモトキヨシ 上野アメ横Part2店'];};
 Object.assign(PRODUCT_PAGES,{rec14:"https://www.canmake.com/item/",rec15:"https://www.canmake.com/item/",rec16:"https://www.canmake.com/item/",rec17:"https://www.canmake.com/recommend/color02/",rec18:"https://www.canmake.com/item/",rec20:"https://lululun.com/shop/",rec21:"https://lululun.com/shop/",rec22:"https://www.fancl.co.jp/beauty/item/3727b/",jp18:"https://www.canmake.com/item/",jp19:"https://www.canmake.com/item/"});
+DEFAULT.push({"id":"jp44","category":"保養","name":"Bioré The Face 淨滑泡沫洗面乳（黃色）","jp":"ビオレ ザフェイス 泡洗顔料 スムースクリア","qty":1,"price":0,"bought":false,"photo":"","note":"泡沫洗面乳，清潔油脂與髒污；非卸妝品。","photoSearch":"ビオレ ザフェイス スムースクリア 泡洗顔料","place":"上野阿美橫町藥妝店（庫存待確認）"});
+RECOMMEND.jp44=4;
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
