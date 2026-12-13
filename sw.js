@@ -1,4 +1,4 @@
-const CACHE='tokyo-guide-v39';
+const CACHE='tokyo-guide-v41';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js','./shopping-list.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -28,6 +28,10 @@ self.addEventListener('fetch',event=>{
       }
     }
     const cached=await cache.match(req);
+    if(url.pathname.endsWith('/shopping-list.js')||url.pathname.endsWith('/travel-assistant.js')){
+      try{const response=await fetch(req,{cache:'no-store'});if(response.ok){await cache.put(req,response.clone());return response;}}catch(e){}
+      return cached||Response.error();
+    }
     if(cached)return cached;
     try{
       const response=await fetch(req);
