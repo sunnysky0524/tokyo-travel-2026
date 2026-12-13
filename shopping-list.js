@@ -22,6 +22,8 @@ Object.assign(PRODUCT_PAGES,{jp44:"https://www.kao-kirei.com/ja/item/khg/biore/4
 Object.assign(PRODUCT_PAGES,{rec4:'https://www.anafesta.com/information/2026/12/80316/',rec5:'https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t000ag/',rec6:'https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t000ag/'});
 Object.assign(DEFAULT.find(x=>x.id==='rec5'),{price:1296,note:'8入含稅參考價 ¥1296；4入 ¥691、12入 ¥1944。成田T2本館4F安檢前，08:00–20:00，庫存待確認。'});
 PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
+Object.assign(DEFAULT.find(x=>x.id==='rec14'),{price:715,note:'02 中棕色，1.5mm 防水眼線膠筆；官方含稅價，筆芯轉出後不能收回。'});
+PRODUCT_PAGES.rec14='https://www.canmake.com/en/item/detail/creamy-touch-liner/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
@@ -71,7 +73,7 @@ dialog.querySelector('[data-shop-close]').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 function clearUrls(){urls.forEach(URL.revokeObjectURL);urls=[]}
 function showPhoto(slot,url,label,searchTerm){
- slot.innerHTML='<button type="button" class="shop-image-open" aria-label="放大'+esc(label)+'照片"><img class="shop-photo" alt="'+esc(label)+'" loading="lazy"></button><div class="shop-thumbnail" hidden>🛍️<br>圖片無法載入<br><a href="https://www.google.com/search?tbm=isch&amp;q='+encodeURIComponent(searchTerm||label)+'" target="_blank" rel="noopener">搜尋商品圖</a></div>';
+ slot.innerHTML='<button type="button" class="shop-image-open" aria-label="放大'+esc(label)+'照片"><img class="shop-photo" alt="'+esc(label)+'" loading="lazy" decoding="async"></button><div class="shop-thumbnail" hidden>🛍️<br>圖片無法載入<br><a href="https://www.google.com/search?tbm=isch&amp;q='+encodeURIComponent(searchTerm||label)+'" target="_blank" rel="noopener">搜尋商品圖</a></div>';
  const img=slot.querySelector('img'),btn=slot.querySelector('button'),fallback=slot.querySelector('.shop-thumbnail');
  img.onerror=()=>{btn.hidden=true;fallback.hidden=false};
  img.src=url;
@@ -82,7 +84,7 @@ async function fillPhotos(host){
  for(const card of host.querySelectorAll('[data-shop-id]')){
   if(!card.isConnected)break;
   const id=card.dataset.shopId,slot=card.querySelector('.shop-thumb-slot');
-  if(IMAGES[id])showPhoto(slot,IMAGES[id],(['jp12','jp41','jp42'].includes(id)?'同類商品示意，非指定款式':'商品參考'),items.find(x=>x.id===id)?.jp);else {const item=items.find(x=>x.id===id);const a=document.createElement('a');a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(item?.jp||item?.name||'');a.target='_blank';a.rel='noopener';a.textContent='查看商品圖片';slot.append(a);}
+  if(IMAGES[id])showPhoto(slot,IMAGES[id],(['jp12','jp41','jp42'].includes(id)?'同類商品示意，非指定款式':'商品參考'),items.find(x=>x.id===id)?.jp);else {const item=items.find(x=>x.id===id);const a=document.createElement('a');a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(item?.jp||item?.name||'');a.target='_blank';a.rel='noopener';a.textContent='搜尋同款圖片';slot.append(a);if(PRODUCT_PAGES[id]){const p=document.createElement('a');p.href=PRODUCT_PAGES[id];p.target='_blank';p.rel='noopener';p.textContent='商品頁';slot.append(p);}}
   try{
    const blob=await photoGet(id);if(!card.isConnected)return;
    if(blob){const u=URL.createObjectURL(blob);urls.push(u);showPhoto(slot,u,'自己收藏的商品',items.find(x=>x.id===id)?.jp)}
