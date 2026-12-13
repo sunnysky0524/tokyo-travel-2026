@@ -34,6 +34,7 @@ Object.assign(DEFAULT.find(x=>x.id==='rec4'),{price:900,note:'10入 ¥900、14�
 PRODUCT_PAGES.rec4='https://www.anafesta.com/airports/nrt/23_0185/';
 PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
 PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/';
+for(const id of ['rec15','rec16','rec17','rec18']){DEFAULT.find(x=>x.id===id).price=638;PRODUCT_PAGES[id]=id==='rec15'||id==='rec16'?'https://www.canmake.com/item/detail/munyutto-highlighter/':'https://www.canmake.com/item/detail/cream-cheek-pearl-type/';}
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
