@@ -14,6 +14,7 @@ const STORE=(x)=>{if(x.id==='jp07')return ['處方藥：須由醫師評估，不
 Object.assign(PRODUCT_PAGES,{rec14:"https://www.canmake.com/item/",rec15:"https://www.canmake.com/item/",rec16:"https://www.canmake.com/item/",rec17:"https://www.canmake.com/recommend/color02/",rec18:"https://www.canmake.com/item/",rec20:"https://lululun.com/shop/",rec21:"https://lululun.com/shop/",rec22:"https://www.fancl.co.jp/beauty/item/3727b/",jp18:"https://www.canmake.com/item/",jp19:"https://www.canmake.com/item/"});
 DEFAULT.push({"id":"jp44","category":"保養","name":"Bioré The Face 淨滑泡沫洗面乳（黃色）","jp":"ビオレ ザフェイス 泡洗顔料 スムースクリア","qty":1,"price":0,"bought":false,"photo":"","note":"泡沫洗面乳，清潔油脂與髒污；非卸妝品。","photoSearch":"ビオレ ザフェイス スムースクリア 泡洗顔料","place":"上野阿美橫町藥妝店（庫存待確認）"});
 RECOMMEND.jp44=4;
+PRODUCT_PAGES.jp44='https://www.kao-kirei.com/ja/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
@@ -81,7 +82,7 @@ async function fillPhotos(host){
 }
 function locationGroup(x){const p=STORE(x).join(' ');if(x.id==='jp07')return '其他／待確認';if(/成田|Narita/i.test(p))return '成田機場 T2';if(/3COINS|エキュート|JR上野|上野駅/.test(p))return '上野車站';if(/多慶屋|ダイソー|大創/.test(p))return '御徒町／大創';if(/上野|御徒町|阿美橫|アメ横/.test(p))return '飯店附近／阿美橫町';return '其他／待確認'}
 function stars(x){return RECOMMEND[x.id]||(['rec1','rec2','rec4','rec10','rec12','rec14','rec15','rec16','rec17','rec20','rec21','rec22'].includes(x.id)?5:x.id.startsWith('rec')?4:0)}
-function render(){
+function render(){try{
  const host=root.querySelector('#tokyo-shoplist');if(!host)return;
  const visible=items.filter(x=>(filter==='全部'||x.category===filter)&&(locationFilter==='全部'||locationGroup(x)===locationFilter)&&(!onlyMissing||!x.bought));
  if(sortMode==='stars')visible.sort((a,b)=>stars(b)-stars(a));if(sortMode==='low')visible.sort((a,b)=>(+a.price||Infinity)-(+b.price||Infinity));if(sortMode==='high')visible.sort((a,b)=>(+b.price||0)-(+a.price||0));if(sortMode==='missing')visible.sort((a,b)=>Number(a.bought)-Number(b.bought));
@@ -141,6 +142,7 @@ function render(){
   card.querySelector('[data-shop-delete]').onclick=()=>{if(!confirm('刪除「'+item.name+'」？'))return;try{const a=JSON.parse(localStorage.getItem(DELETED_KEY)||'[]');if(!a.includes(id))a.push(id);localStorage.setItem(DELETED_KEY,JSON.stringify(a))}catch(_){}items=items.filter(x=>x.id!==id);if(save())render()};
  });
  fillPhotos(host);
+}catch(e){const h=root.querySelector('#tokyo-shoplist');if(h){h.textContent='購物清單暫時無法載入：'+e.message;const b=document.createElement('button');b.textContent='重新載入購物清單';b.onclick=render;h.append(b)}}
 }
 new MutationObserver(()=>{if(root.querySelector('#tokyo-shoplist')&&!root.querySelector('#shop-list'))render()}).observe(root,{childList:true,subtree:false});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab="3"]'))setTimeout(render,0)});
