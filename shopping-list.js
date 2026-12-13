@@ -35,6 +35,8 @@ PRODUCT_PAGES.rec4='https://www.anafesta.com/airports/nrt/23_0185/';
 PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
 PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/';
 for(const id of ['rec15','rec16','rec17','rec18']){DEFAULT.find(x=>x.id===id).price=638;PRODUCT_PAGES[id]=id==='rec15'||id==='rec16'?'https://www.canmake.com/item/detail/munyutto-highlighter/':'https://www.canmake.com/item/detail/cream-cheek-pearl-type/';}
+Object.assign(DEFAULT.find(x=>x.id==='rec22'),{price:1980,note:'2026新版120ml ¥1980，補充包115ml ¥1870；卸妝用，藥妝店庫存待確認。'});
+PRODUCT_PAGES.rec22='https://fancl-storeapp.jp/jp/cosme/8783/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
