@@ -97,7 +97,83 @@ function render(){
  '<p class="muted2">📍 購買地點：'+esc(place)+'（商品庫存未確認） '+(destination?'<a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(destination)+'" target="_blank" rel="noopener">導航</a>':'')+'</p>'+
  '<p class="shop-purpose">用途：'+esc(purpose)+'</p>'+
  '<p class="shop-japanese" lang="ja">'+esc(x.jp||'日文名稱待確認')+'</p>'+
- '<p class="muted2">'+(+x.price?'日幣 ¥'+fmt(+x.price)+'｜約 NT</p>'+
+ '<p class="muted2">'+(+x.price?'參考單價 ¥'+fmt(+x.price)+'｜約 NT
+ '<button type="button" data-shop-copy>📋 複製日文</button></div></div>'+
+ '<div class="shop-fields"><label class="shop-bought"><input type="checkbox" data-shop-bought '+(x.bought?'checked':'')+'>已購買</label>'+
+ '<label>數量 <input data-shop-qty type="number" inputmode="numeric" min="1" max="99" value="'+Math.max(1,+x.qty||1)+'"></label>'+
+ '<label>單價¥ <input data-shop-price type="number" inputmode="numeric" min="0" max="9999999" value="'+(+x.price||0)+'"></label></div>'+
+ '<div class="shop-row"><label class="shop-photo-upload">📷 更換／上傳照片<input type="file" accept="image/*" data-shop-upload></label>'+
+ '<button type="button" data-shop-remove-photo>清除個人照片</button><button type="button" data-shop-delete>刪商品</button></div></article>';
+ }).join(''):'<p class="muted2">目前沒有符合條件的商品。</p>')+'</div>'+
+ '<form id="shop-add" class="shop-add"><h3>＋ 新增想買的東西</h3>'+
+ '<input name="name" maxlength="100" required placeholder="中文商品名稱"><input name="jp" maxlength="140" placeholder="日文名稱（可不填）">'+
+ '<select name="category">'+categories.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select>'+
+ '<button type="submit">新增到清單</button></form>'+
+ '<p class="muted2">推薦星等為實用性主觀評估，非顧客評價或藥效評分；處方藥不評分。商品照片來自可核對的官方／商家商品頁，點圖可以放大；沒找到可靠照片的項目不亂配圖。網路圖片需連線，自己上傳的照片只存在這台手機、可離線查看，不會公開或放進 JSON 備份。購買紀錄、數量及日幣單價可使用「工具 → JSON 備份」。</p>';
+ host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||(filter!=='全部'&&d.category!==filter)||(onlyMissing&&d.bought)||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())})};
+ host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
+ host.querySelector('#shop-only-missing').onchange=e=>{onlyMissing=e.target.checked;render()};
+ host.querySelector('#shop-add').onsubmit=e=>{
+  e.preventDefault();const f=e.target,name=f.elements.name.value.trim();
+  if(!name)return;
+  items.push({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,jp:f.elements.jp.value.trim(),category:f.elements.category.value,qty:1,price:0,bought:false,note:'用途待確認'});
+  if(save())render();
+ };
+ host.querySelectorAll('[data-shop-id]').forEach(card=>{
+  const id=card.dataset.shopId,item=items.find(x=>x.id===id);if(!item)return;
+  card.querySelector('[data-shop-copy]').onclick=async()=>{const t=item.jp||item.name;try{await navigator.clipboard.writeText(t);alert('已複製日文名稱')}catch(_){prompt('請長按複製',t)}};
+  card.querySelector('[data-shop-bought]').onchange=e=>{item.bought=e.target.checked;if(save())render()};
+  card.querySelector('[data-shop-qty]').onchange=e=>{item.qty=Math.min(99,Math.max(1,Math.floor(+e.target.value||1)));if(save())render()};
+  card.querySelector('[data-shop-price]').onchange=e=>{item.price=Math.min(9999999,Math.max(0,Math.floor(+e.target.value||0)));if(save())render()};
+  card.querySelector('[data-shop-upload]').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{await photoPut(id,await reducePhoto(f));render()}catch(error){alert('照片儲存失敗：'+error.message)}};
+  card.querySelector('[data-shop-remove-photo]').onclick=async()=>{if(!confirm('清除此商品的個人照片？官方商品圖會保留。'))return;try{await photoDelete(id);render()}catch(error){alert('清除失敗：'+error.message)}};
+  card.querySelector('[data-shop-delete]').onclick=()=>{if(!confirm('刪除「'+item.name+'」？'))return;try{const a=JSON.parse(localStorage.getItem(DELETED_KEY)||'[]');if(!a.includes(id))a.push(id);localStorage.setItem(DELETED_KEY,JSON.stringify(a))}catch(_){}items=items.filter(x=>x.id!==id);if(save())render()};
+ });
+ fillPhotos(host);
+}
+new MutationObserver(()=>{if(root.querySelector('#tokyo-shoplist')&&!root.querySelector('#shop-list'))render()}).observe(root,{childList:true,subtree:false});
+document.addEventListener('click',e=>{if(e.target.closest('[data-tab="3"]'))setTimeout(render,0)});
+render();
+
+})();+fmt(+x.price*rate())+'（每件參考）':'價格待確認')+'</p>'+
+ '<button type="button" data-shop-copy>📋 複製日文</button></div></div>'+
+ '<div class="shop-fields"><label class="shop-bought"><input type="checkbox" data-shop-bought '+(x.bought?'checked':'')+'>已購買</label>'+
+ '<label>數量 <input data-shop-qty type="number" inputmode="numeric" min="1" max="99" value="'+Math.max(1,+x.qty||1)+'"></label>'+
+ '<label>單價¥ <input data-shop-price type="number" inputmode="numeric" min="0" max="9999999" value="'+(+x.price||0)+'"></label></div>'+
+ '<div class="shop-row"><label class="shop-photo-upload">📷 更換／上傳照片<input type="file" accept="image/*" data-shop-upload></label>'+
+ '<button type="button" data-shop-remove-photo>清除個人照片</button><button type="button" data-shop-delete>刪商品</button></div></article>';
+ }).join(''):'<p class="muted2">目前沒有符合條件的商品。</p>')+'</div>'+
+ '<form id="shop-add" class="shop-add"><h3>＋ 新增想買的東西</h3>'+
+ '<input name="name" maxlength="100" required placeholder="中文商品名稱"><input name="jp" maxlength="140" placeholder="日文名稱（可不填）">'+
+ '<select name="category">'+categories.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select>'+
+ '<button type="submit">新增到清單</button></form>'+
+ '<p class="muted2">推薦星等為實用性主觀評估，非顧客評價或藥效評分；處方藥不評分。商品照片來自可核對的官方／商家商品頁，點圖可以放大；沒找到可靠照片的項目不亂配圖。網路圖片需連線，自己上傳的照片只存在這台手機、可離線查看，不會公開或放進 JSON 備份。購買紀錄、數量及日幣單價可使用「工具 → JSON 備份」。</p>';
+ host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())})};
+ host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
+ host.querySelector('#shop-only-missing').onchange=e=>{onlyMissing=e.target.checked;render()};
+ host.querySelector('#shop-add').onsubmit=e=>{
+  e.preventDefault();const f=e.target,name=f.elements.name.value.trim();
+  if(!name)return;
+  items.push({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,jp:f.elements.jp.value.trim(),category:f.elements.category.value,qty:1,price:0,bought:false,note:'用途待確認'});
+  if(save())render();
+ };
+ host.querySelectorAll('[data-shop-id]').forEach(card=>{
+  const id=card.dataset.shopId,item=items.find(x=>x.id===id);if(!item)return;
+  card.querySelector('[data-shop-copy]').onclick=async()=>{const t=item.jp||item.name;try{await navigator.clipboard.writeText(t);alert('已複製日文名稱')}catch(_){prompt('請長按複製',t)}};
+  card.querySelector('[data-shop-bought]').onchange=e=>{item.bought=e.target.checked;if(save())render()};
+  card.querySelector('[data-shop-qty]').onchange=e=>{item.qty=Math.min(99,Math.max(1,Math.floor(+e.target.value||1)));if(save())render()};
+  card.querySelector('[data-shop-price]').onchange=e=>{item.price=Math.min(9999999,Math.max(0,Math.floor(+e.target.value||0)));if(save())render()};
+  card.querySelector('[data-shop-upload]').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{await photoPut(id,await reducePhoto(f));render()}catch(error){alert('照片儲存失敗：'+error.message)}};
+  card.querySelector('[data-shop-remove-photo]').onclick=async()=>{if(!confirm('清除此商品的個人照片？官方商品圖會保留。'))return;try{await photoDelete(id);render()}catch(error){alert('清除失敗：'+error.message)}};
+  card.querySelector('[data-shop-delete]').onclick=()=>{if(!confirm('刪除「'+item.name+'」？'))return;try{const a=JSON.parse(localStorage.getItem(DELETED_KEY)||'[]');if(!a.includes(id))a.push(id);localStorage.setItem(DELETED_KEY,JSON.stringify(a))}catch(_){}items=items.filter(x=>x.id!==id);if(save())render()};
+ });
+ fillPhotos(host);
+}
+new MutationObserver(()=>{if(root.querySelector('#tokyo-shoplist')&&!root.querySelector('#shop-list'))render()}).observe(root,{childList:true,subtree:false});
+document.addEventListener('click',e=>{if(e.target.closest('[data-tab="3"]'))setTimeout(render,0)});
+render();
+
+})();+fmt((+x.price)*rate()):'價格待確認')+'</p>'+
  '<button type="button" data-shop-copy>📋 複製日文</button></div></div>'+
  '<div class="shop-fields"><label class="shop-bought"><input type="checkbox" data-shop-bought '+(x.bought?'checked':'')+'>已購買</label>'+
  '<label>數量 <input data-shop-qty type="number" inputmode="numeric" min="1" max="99" value="'+Math.max(1,+x.qty||1)+'"></label>'+
