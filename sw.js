@@ -1,5 +1,5 @@
-const CACHE='tokyo-guide-v41';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js','./shopping-list.js'];
+const CACHE='tokyo-guide-v42';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./travel-assistant.js','./shopping-list.js?v=42'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(async cache=>{
     await cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})));
