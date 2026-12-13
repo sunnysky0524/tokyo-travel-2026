@@ -8,6 +8,8 @@ if(!root)return;
 const KEY='tokyo26shopping',DELETED_KEY='tokyo26shopDeleted';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories=['全部','藥品','保養','彩妝','日用品','零食','服飾'];
+const RECOMMEND={"jp01":4,"jp02":3,"jp03":4,"jp04":4,"jp05":3,"jp06":4,"jp07":0,"jp08":3,"jp09":3,"jp10":3,"jp11":3,"jp12":5,"jp13":4,"jp14":4,"jp15":4,"jp16":4,"jp17":4,"jp18":4,"jp19":4,"jp20":4,"jp21":3,"jp22":3,"jp23":2,"jp24":4,"jp25":4,"jp26":4,"jp27":3,"jp28":4,"jp29":3,"jp30":2,"jp31":3,"jp32":4,"jp33":4,"jp34":4,"jp35":0,"jp36":4,"jp37":4,"jp38":4,"jp39":4,"jp40":4,"jp41":5,"jp42":5};
+const PRODUCT_PAGES={jp41:"https://jp.daisonet.com/products/4550480437538",jp42:"https://jp.daisonet.com/collections/leisure0226"};
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
@@ -84,10 +86,12 @@ function render(){
  '<div class="shop-controls"><input id="shop-search" placeholder="搜尋中文或日文商品" aria-label="搜尋商品" value="'+esc(search)+'"><select id="shop-filter" aria-label="商品分類">'+categories.map(c=>'<option '+(filter===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
  '<label class="shop-bought"><input type="checkbox" id="shop-only-missing" '+(onlyMissing?'checked':'')+'>只看未購買</label>'+
  '<div id="shop-list">'+(visible.length?visible.map(x=>{
+ const rating=RECOMMEND[x.id]||0;
  const purpose=DEFAULT.find(y=>y.id===x.id)?.note||x.note||'用途待確認';
  return '<article class="shop-card'+(x.bought?' is-bought':'')+'" data-shop-id="'+esc(x.id)+'">'+
  '<div class="shop-row" style="align-items:flex-start"><div class="shop-thumb-slot"><div class="shop-thumbnail">🛍️<br>照片待補</div></div><div style="flex:1;min-width:0">'+
  '<span class="tag">'+esc(x.category)+'</span><h3>'+esc(x.name)+'</h3>'+
+ '<p style="color:#986019;font-weight:600">推薦指數：'+(rating?'★'.repeat(rating)+'☆'.repeat(5-rating)+' '+rating+'/5':'待確認／不評分')+'</p>'+ (PRODUCT_PAGES[x.id]?'<p><a href="'+PRODUCT_PAGES[x.id]+'" target="_blank" rel="noopener">官方商品照片／款式參考</a></p>':'')+
  '<p class="shop-purpose">用途：'+esc(purpose)+'</p>'+
  '<p class="shop-japanese" lang="ja">'+esc(x.jp||'日文名稱待確認')+'</p>'+
  '<p class="muted2">日幣 ¥'+fmt(+x.price||0)+'｜約 NT$'+fmt((+x.price||0)*rate())+'（每件參考）</p>'+
@@ -102,7 +106,7 @@ function render(){
  '<input name="name" maxlength="100" required placeholder="中文商品名稱"><input name="jp" maxlength="140" placeholder="日文名稱（可不填）">'+
  '<select name="category">'+categories.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select>'+
  '<button type="submit">新增到清單</button></form>'+
- '<p class="muted2">商品照片來自可核對的官方／商家商品頁，點圖可以放大；沒找到可靠照片的項目不亂配圖。網路圖片需連線，自己上傳的照片只存在這台手機、可離線查看，不會公開或放進 JSON 備份。購買紀錄、數量及日幣單價可使用「工具 → JSON 備份」。</p>';
+ '<p class="muted2">推薦星等為實用性主觀評估，非顧客評價或藥效評分；處方藥不評分。商品照片來自可核對的官方／商家商品頁，點圖可以放大；沒找到可靠照片的項目不亂配圖。網路圖片需連線，自己上傳的照片只存在這台手機、可離線查看，不會公開或放進 JSON 備份。購買紀錄、數量及日幣單價可使用「工具 → JSON 備份」。</p>';
  host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())})};
  host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
  host.querySelector('#shop-only-missing').onchange=e=>{onlyMissing=e.target.checked;render()};
