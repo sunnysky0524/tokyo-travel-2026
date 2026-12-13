@@ -24,6 +24,10 @@ Object.assign(DEFAULT.find(x=>x.id==='rec5'),{price:1296,note:'8入含稅參考�
 PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
 Object.assign(DEFAULT.find(x=>x.id==='rec14'),{price:715,note:'02 中棕色，1.5mm 防水眼線膠筆；官方含稅價，筆芯轉出後不能收回。'});
 PRODUCT_PAGES.rec14='https://www.canmake.com/en/item/detail/creamy-touch-liner/';
+Object.assign(DEFAULT.find(x=>x.id==='rec17'),{price:638,note:'P05 淡紫色珠光腮紅，官方含稅參考價。'});
+Object.assign(DEFAULT.find(x=>x.id==='rec16'),{price:638,note:'01 月光寶石，白米色光澤打亮，官方含稅參考價。'});
+PRODUCT_PAGES.rec14='https://www.canmake.com/item/detail/creamy-touch-liner/';
+PRODUCT_PAGES.rec16='https://www.canmake.com/topics/detail/2611-01-2/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
