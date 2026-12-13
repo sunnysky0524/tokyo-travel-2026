@@ -20,6 +20,8 @@ DEFAULT.push(...[{"id":"rec26","name":"Kiss Me 花漾美姬睫毛膏卸除液 6.
 Object.assign(RECOMMEND,{rec26:5,rec27:5,rec28:4});
 Object.assign(PRODUCT_PAGES,{jp44:"https://www.kao-kirei.com/ja/item/khg/biore/4901301414380/",rec26:"https://www.isehan.co.jp/heroine/product/care_remover/speedymascararemover/",rec27:"https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4902806314946",rec28:"https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901301414397"});
 Object.assign(PRODUCT_PAGES,{rec4:'https://www.anafesta.com/information/2026/12/80316/',rec5:'https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t000ag/',rec6:'https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t000ag/'});
+Object.assign(DEFAULT.find(x=>x.id==='rec5'),{price:1296,note:'8入含稅參考價 ¥1296；4入 ¥691、12入 ¥1944。成田T2本館4F安檢前，08:00–20:00，庫存待確認。'});
+PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
@@ -100,6 +102,8 @@ function render(){try{
  '<p class="muted2">清單合計 ¥'+fmt(sum)+'（約 NT$'+fmt(sum*rate())+'）<br>已購合計 ¥'+fmt(spent)+'（約 NT$'+fmt(spent*rate())+'）<br>匯率參考 1日圓≈NT$'+rate().toFixed(3)+'；金額以結帳與信用卡匯率為準。未填單價 ¥0 不代表免費。</p>'+
  '<div class="shop-controls"><input id="shop-search" placeholder="搜尋中文或日文商品" aria-label="搜尋商品" value="'+esc(search)+'"><select id="shop-filter" aria-label="商品分類">'+categories.map(c=>'<option '+(filter===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">'+categories.map(c=>'<button type="button" data-shop-category="'+esc(c)+'" aria-pressed="'+(filter===c)+'" style="min-height:40px;'+(filter===c?'background:#f2a497;font-weight:bold;':'')+'">'+esc(c)+' ('+items.filter(x=>c==='全部'||x.category===c).length+')</button>').join('')+'</div>'+
+ '<details><summary>✈️ 回程機場購物提醒</summary><p>成田 T2 本館4F 安檢前：ANA FESTA 08:00–20:00、JAL PLAZA 07:30–21:00。先確認報到與登機時間，保留出境時間。<br><a href="https://www.narita-airport.jp/ja/shop/shop-search/?category=shop&amp;terminals=T2" target="_blank" rel="noopener">T2 官方商店清單</a>｜<a href="https://www.anafesta.com/airports/nrt" target="_blank" rel="noopener">伴手禮官方照片及價格</a></p></details>'+
+ '<div class="shop-controls"><button type="button" id="shop-near">🏨 飯店附近買</button><button type="button" id="shop-airport">✈️ 回程機場買</button></div>'+
  '<label>購買地點 <select id="shop-location" aria-label="購買地點">'+['全部','飯店附近／阿美橫町','上野車站','御徒町／大創','成田機場 T2','其他／待確認'].map(p=>'<option '+(locationFilter===p?'selected':'')+'>'+p+'</option>').join('')+'</select></label><p class="muted2">依建議購買地點分類，庫存未確認。</p>'+
  '<label class="shop-bought"><input type="checkbox" id="shop-only-missing" '+(onlyMissing?'checked':'')+'>只看未購買</label>'+
  '<div class="shop-controls"><select id="shop-sort" aria-label="排序">'+[['default','原始順序'],['stars','推薦星等'],['low','價格低到高'],['high','價格高到低'],['missing','未購買優先']].map(([v,t])=>'<option value="'+v+'" '+(sortMode===v?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="button" id="shop-reset">清除篩選</button></div><details><summary>各分類已購金額</summary>'+categories.slice(1).map(c=>'<p class="muted2">'+esc(c)+'：¥'+fmt(items.filter(x=>x.category===c&&x.bought).reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0))+'</p>').join('')+'</details>'+
@@ -130,6 +134,7 @@ function render(){try{
  host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||(filter!=='全部'&&d.category!==filter)||(locationFilter!=='全部'&&locationGroup(d)!==locationFilter)||(onlyMissing&&d.bought)||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())})};
  host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
  host.querySelectorAll('[data-shop-category]').forEach(b=>b.onclick=()=>{filter=b.dataset.shopCategory;render()});
+ host.querySelector('#shop-near').onclick=()=>{locationFilter='飯店附近／阿美橫町';filter='全部';search='';render()};host.querySelector('#shop-airport').onclick=()=>{locationFilter='成田機場 T2';filter='全部';search='';render()};
  host.querySelector('#shop-location').onchange=e=>{locationFilter=e.target.value;render()};
  host.querySelector('#shop-sort').onchange=e=>{sortMode=e.target.value;render()};host.querySelector('#shop-reset').onclick=()=>{filter='全部';locationFilter='全部';search='';onlyMissing=false;hideBought=false;sortMode='default';render()};
  host.querySelector('#shop-hide-bought').onclick=()=>{hideBought=!hideBought;render()};
