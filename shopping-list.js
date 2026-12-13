@@ -30,6 +30,10 @@ PRODUCT_PAGES.rec14='https://www.canmake.com/item/detail/creamy-touch-liner/';
 PRODUCT_PAGES.rec16='https://www.canmake.com/topics/detail/2611-01-2/';
 Object.assign(IMAGES,{jp44:'https://www.kao-kirei.com/content/dam/sites/kao/www-kao-kirei-com/jp/ja/item/khg/biore/25326671/GG01.jpg',rec14:'https://www.lamourlife.com/cdn/shop/files/CANMAKECreamyTouchLiner02mediumbrown.jpg?v=1701879611&width=2048'});
 PRODUCT_PAGES.jp44='https://www.kao-kirei.com/ja/item/khg/biore/4901301414380/';
+Object.assign(DEFAULT.find(x=>x.id==='rec4'),{price:900,note:'10入 ¥900、14入 ¥1350；成田T2 ANA FESTA 官方商品頁有照片，庫存待確認。'});
+PRODUCT_PAGES.rec4='https://www.anafesta.com/airports/nrt/23_0185/';
+PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
+PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
