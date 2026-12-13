@@ -22,7 +22,7 @@ function load(){
  const ids=new Set(stored.map(x=>x?.id));
  return [...df.filter(x=>!omit.has(x.id)&&!ids.has(x.id)),...stored.filter(x=>x&&typeof x.id==='string'&&!omit.has(x.id)).map(x=>({...df.find(d=>d.id===x.id),...x,...(!x.price&&df.find(d=>d.id===x.id)?.price?{price:df.find(d=>d.id===x.id).price}:{})}))].slice(0,200);
 }
-let items=load(),filter='全部',locationFilter='全部',search='',onlyMissing=false,urls=[],dbPromise=null;
+let items=load(),filter='全部',locationFilter='全部',sortMode='default',search='',onlyMissing=false,urls=[],dbPromise=null;
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
 function rate(){const v=Number(localStorage.getItem('tokyo26rate'));return v>0&&v<2?v:0.205}
 function save(){
@@ -78,9 +78,11 @@ async function fillPhotos(host){
  }
 }
 function locationGroup(x){const p=STORE(x).join(' ');if(x.id==='jp07')return '其他／待確認';if(/成田|Narita/i.test(p))return '成田機場 T2';if(/3COINS|エキュート|JR上野|上野駅/.test(p))return '上野車站';if(/多慶屋|ダイソー|大創/.test(p))return '御徒町／大創';if(/上野|御徒町|阿美橫|アメ横/.test(p))return '飯店附近／阿美橫町';return '其他／待確認'}
+function stars(x){return RECOMMEND[x.id]||(['rec1','rec2','rec4','rec10','rec12','rec14','rec15','rec16','rec17','rec20','rec21','rec22'].includes(x.id)?5:x.id.startsWith('rec')?4:0)}
 function render(){
  const host=root.querySelector('#tokyo-shoplist');if(!host)return;
  const visible=items.filter(x=>(filter==='全部'||x.category===filter)&&(locationFilter==='全部'||locationGroup(x)===locationFilter)&&(!onlyMissing||!x.bought)&&(!search||[x.name,x.jp,x.category].join(' ').toLowerCase().includes(search.toLowerCase())));
+ if(sortMode==='stars')visible.sort((a,b)=>stars(b)-stars(a));if(sortMode==='low')visible.sort((a,b)=>(+a.price||Infinity)-(+b.price||Infinity));if(sortMode==='high')visible.sort((a,b)=>(+b.price||0)-(+a.price||0));if(sortMode==='missing')visible.sort((a,b)=>Number(a.bought)-Number(b.bought));
  const bought=items.filter(x=>x.bought).length,sum=items.reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0),spent=items.filter(x=>x.bought).reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0);
  host.innerHTML='<h2>🛍️ 我的日本購物清單</h2>'+
  '<p class="muted2">共 '+items.length+' 項／已購買 '+bought+' 項／未購買 '+(items.length-bought)+' 項</p>'+
@@ -90,6 +92,7 @@ function render(){
  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">'+categories.map(c=>'<button type="button" data-shop-category="'+esc(c)+'" aria-pressed="'+(filter===c)+'" style="min-height:40px;'+(filter===c?'background:#f2a497;font-weight:bold;':'')+'">'+esc(c)+' ('+items.filter(x=>c==='全部'||x.category===c).length+')</button>').join('')+'</div>'+
  '<label>購買地點 <select id="shop-location" aria-label="購買地點">'+['全部','飯店附近／阿美橫町','上野車站','御徒町／大創','成田機場 T2','其他／待確認'].map(p=>'<option '+(locationFilter===p?'selected':'')+'>'+p+'</option>').join('')+'</select></label><p class="muted2">依建議購買地點分類，庫存未確認。</p>'+
  '<label class="shop-bought"><input type="checkbox" id="shop-only-missing" '+(onlyMissing?'checked':'')+'>只看未購買</label>'+
+ '<div class="shop-controls"><select id="shop-sort" aria-label="排序">'+[['default','原始順序'],['stars','推薦星等'],['low','價格低到高'],['high','價格高到低'],['missing','未購買優先']].map(([v,t])=>'<option value="'+v+'" '+(sortMode===v?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="button" id="shop-reset">清除篩選</button></div><details><summary>各分類已購金額</summary>'+categories.slice(1).map(c=>'<p class="muted2">'+esc(c)+'：¥'+fmt(items.filter(x=>x.category===c&&x.bought).reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0))+'</p>').join('')+'</details>'+
  '<div id="shop-list">'+(visible.length?visible.map(x=>{
  const rating=RECOMMEND[x.id]||(['rec1','rec2','rec4','rec10','rec12','rec14','rec15','rec16','rec17','rec20','rec21','rec22'].includes(x.id)?5:x.id.startsWith('rec')?4:0); const [place,destination]=STORE(x);
  const purpose=DEFAULT.find(y=>y.id===x.id)?.note||x.note||'用途待確認';
@@ -117,6 +120,7 @@ function render(){
  host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
  host.querySelectorAll('[data-shop-category]').forEach(b=>b.onclick=()=>{filter=b.dataset.shopCategory;render()});
  host.querySelector('#shop-location').onchange=e=>{locationFilter=e.target.value;render()};
+ host.querySelector('#shop-sort').onchange=e=>{sortMode=e.target.value;render()};host.querySelector('#shop-reset').onclick=()=>{filter='全部';locationFilter='全部';search='';onlyMissing=false;sortMode='default';render()};
  host.querySelector('#shop-only-missing').onchange=e=>{onlyMissing=e.target.checked;render()};
  host.querySelector('#shop-add').onsubmit=e=>{
   e.preventDefault();const f=e.target,name=f.elements.name.value.trim();
