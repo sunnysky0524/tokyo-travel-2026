@@ -54,6 +54,9 @@ Object.assign(DEFAULT.find(x=>x.id==='rec8'),{price:170,note:'原味12入，松�
 PRODUCT_PAGES.rec8='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901360353606';
 Object.assign(DEFAULT.find(x=>x.id==='rec9'),{price:170,jp:'じゃがりこ サラダ 57g',note:'沙拉口味57g，松本清網路含稅參考價¥170；實體庫存待確認。'});
 PRODUCT_PAGES.rec9='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901330578909';
+Object.assign(DEFAULT.find(x=>x.id==='rec10'),{note:'巨峰／麝香葡萄48g；既有松本清參考價¥159。Mognavi 巨峰系列118人實食4.7/7、回購73%；果汁感佳，但外膜口感因人而異，非必買。實體庫存待確認。'});
+RECOMMEND.rec10=3;
+PRODUCT_PAGES.rec10='https://uha-cororo.jp/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
