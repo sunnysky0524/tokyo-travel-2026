@@ -33,7 +33,8 @@ PRODUCT_PAGES.jp44='https://www.kao-kirei.com/ja/item/khg/biore/4901301414380/';
 Object.assign(DEFAULT.find(x=>x.id==='rec4'),{price:900,note:'10入 ¥900、14入 ¥1350；成田T2 ANA FESTA 官方商品頁有照片，庫存待確認。'});
 PRODUCT_PAGES.rec4='https://www.anafesta.com/airports/nrt/23_0185/';
 PRODUCT_PAGES.rec5='https://www.anafesta.com/airports/nrt/23_0177/';
-PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/';
+PRODUCT_PAGES.rec6='https://www.anafesta.com/airports/nrt/23_0735/';
+Object.assign(DEFAULT.find(x=>x.id==='rec6'),{price:1215,note:'原味オーレ20粒含稅¥1215；含洋酒，需冷藏，與藥品分開保冷。成田T2 ANA FESTA 官方列有販售，庫存待確認。'});
 for(const id of ['rec15','rec16','rec17','rec18']){DEFAULT.find(x=>x.id===id).price=638;PRODUCT_PAGES[id]=id==='rec15'||id==='rec16'?'https://www.canmake.com/item/detail/munyutto-highlighter/':'https://www.canmake.com/item/detail/cream-cheek-pearl-type/';}
 Object.assign(DEFAULT.find(x=>x.id==='rec22'),{price:1980,note:'2026新版120ml ¥1980，補充包115ml ¥1870；卸妝用，藥妝店庫存待確認。'});
 PRODUCT_PAGES.rec22='https://fancl-storeapp.jp/jp/cosme/8783/';
