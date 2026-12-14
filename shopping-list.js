@@ -57,6 +57,9 @@ PRODUCT_PAGES.rec9='https://www.matsukiyococokara-online.com/store/catalog/produ
 Object.assign(DEFAULT.find(x=>x.id==='rec10'),{note:'巨峰／麝香葡萄48g；既有松本清參考價¥159。Mognavi 巨峰系列118人實食4.7/7、回購73%；果汁感佳，但外膜口感因人而異，非必買。實體庫存待確認。'});
 RECOMMEND.rec10=3;
 PRODUCT_PAGES.rec10='https://uha-cororo.jp/';
+Object.assign(DEFAULT.find(x=>x.id==='rec12'),{price:356,jp:'メルティーキッス プレミアムショコラ 52g',note:'2026冬季限定52g；Yodobashi 網路含稅參考價¥356。Mognavi 歷年系列222人實食5.3/7、回購意願93%；23℃以下保存，實體庫存待確認。評價來源：https://mognavi.jp/product/23271'});
+RECOMMEND.rec12=4;
+PRODUCT_PAGES.rec12='https://www.meiji.co.jp/products/chocolate/4902777260693.html';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
