@@ -40,6 +40,10 @@ Object.assign(DEFAULT.find(x=>x.id==='rec22'),{price:1980,note:'2026新版120ml 
 PRODUCT_PAGES.rec22='https://fancl-storeapp.jp/jp/cosme/8783/';
 Object.assign(DEFAULT.find(x=>x.id==='jp36'),{jp:'クリアヴェールセッティングパウダー 01',note:'照片確認01色號；透明感定妝、抑制油光。'});
 DEFAULT.push({id:'jp45',category:'彩妝',name:'CANMAKE 光澤蜜粉 01（一般版）',jp:'CANMAKE フェイスパウダー 01 光沢ツヤ肌',price:0,qty:1,bought:false,note:'照片確認01，正式系列名及價格待核對；珠光提亮。',place:'飯店附近／阿美橫町',photoSearch:'CANMAKE 光沢ツヤ肌 フェイスパウダー 01'},{id:'jp46',category:'彩妝',name:'CANMAKE 光澤蜜粉 01 mini',jp:'CANMAKE フェイスパウダー 01 mini',price:0,qty:1,bought:false,note:'照片確認迷你版01；隨身補妝，正式品名及價格待核對。',place:'飯店附近／阿美橫町',photoSearch:'CANMAKE 光沢ツヤ肌 フェイスパウダー 01 mini'});
+Object.assign(DEFAULT.find(x=>x.id==='rec23'),{price:1628,jp:'メラノCC 薬用しみ 集中対策 プレミアム美容液 20mL',note:'20mL 樂敦官方含稅參考價；預防色斑及雀斑，實體庫存待確認。'});
+PRODUCT_PAGES.rec23='https://www.shop.rohto.co.jp/category/skincare/melanocc/168583.html';
+Object.assign(DEFAULT.find(x=>x.id==='rec24'),{price:2508,jp:'アネッサ パーフェクトUV スキンケアジェル NB 90g',note:'NB 90g 松本清網路含稅參考價，實體庫存待確認。'});
+PRODUCT_PAGES.rec24='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4909978228545';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
