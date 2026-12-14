@@ -134,7 +134,7 @@ function render(){try{
  '<label>購買地點 <select id="shop-location" aria-label="購買地點">'+['全部','飯店附近／阿美橫町','上野車站','御徒町／大創','成田機場 T2','其他／待確認'].map(p=>'<option '+(locationFilter===p?'selected':'')+'>'+p+'</option>').join('')+'</select></label><p class="muted2">依建議購買地點分類，庫存未確認。</p>'+
  '<label class="shop-bought"><input type="checkbox" id="shop-only-missing" '+(onlyMissing?'checked':'')+'>只看未購買</label>'+
  '<div class="shop-controls"><select id="shop-sort" aria-label="排序">'+[['default','原始順序'],['stars','推薦星等'],['low','價格低到高'],['high','價格高到低'],['missing','未購買優先']].map(([v,t])=>'<option value="'+v+'" '+(sortMode===v?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="button" id="shop-reset">清除篩選</button></div><details><summary>各分類已購金額</summary>'+categories.slice(1).map(c=>'<p class="muted2">'+esc(c)+'：¥'+fmt(items.filter(x=>x.category===c&&x.bought).reduce((n,x)=>n+(+x.price||0)*Math.max(1,+x.qty||1),0))+'</p>').join('')+'</details>'+
- '<p class="muted2">目前分類：'+esc(filter)+'｜共 '+visible.length+' 項（搜尋前）</p><button type="button" id="shop-hide-bought">'+(hideBought?'顯示已購買商品':'收起已購買商品')+'</button>'+
+ '<p class="muted2" id="shop-result-count" aria-live="polite">目前分類：'+esc(filter)+'｜共 '+visible.filter(x=>[x.name,x.jp,x.category].join(' ').toLowerCase().includes(search.toLowerCase())).length+' 項</p><button type="button" id="shop-hide-bought">'+(hideBought?'顯示已購買商品':'收起已購買商品')+'</button>'+
  '<div id="shop-list">'+(visible.length?visible.map(x=>{
  const rating=RECOMMEND[x.id]??(['rec1','rec2','rec4','rec10','rec12','rec14','rec15','rec16','rec17','rec20','rec21','rec22'].includes(x.id)?5:x.id.startsWith('rec')?4:0); const [place,destination]=STORE(x);
  const purpose=DEFAULT.find(y=>y.id===x.id)?.note||x.note||'用途待確認';
@@ -158,7 +158,7 @@ function render(){try{
  '<select name="category">'+categories.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select>'+
  '<button type="submit">新增到清單</button></form>'+
  '<p class="muted2">推薦星等為實用性主觀評估，非顧客評價或藥效評分；處方藥不評分。商品照片來自可核對的官方／商家商品頁，點圖可以放大；沒找到可靠照片的項目不亂配圖。網路圖片需連線，自己上傳的照片只存在這台手機、可離線查看，不會公開或放進 JSON 備份。購買紀錄、數量及日幣單價可使用「工具 → JSON 備份」。</p>';
- host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||(filter!=='全部'&&d.category!==filter)||(locationFilter!=='全部'&&locationGroup(d)!==locationFilter)||(onlyMissing&&d.bought)||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())})};
+ host.querySelector('#shop-search').oninput=e=>{search=e.target.value;host.querySelectorAll('[data-shop-id]').forEach(c=>{const d=items.find(x=>x.id===c.dataset.shopId);c.hidden=!d||(filter!=='全部'&&d.category!==filter)||(locationFilter!=='全部'&&locationGroup(d)!==locationFilter)||(onlyMissing&&d.bought)||![d.name,d.jp,d.category].join(' ').toLowerCase().includes(search.toLowerCase())});host.querySelector('#shop-result-count').textContent='目前分類：'+filter+'｜共 '+host.querySelectorAll('[data-shop-id]:not([hidden])').length+' 項'};
  host.querySelector('#shop-filter').onchange=e=>{filter=e.target.value;render()};
  host.querySelectorAll('[data-shop-category]').forEach(b=>b.onclick=()=>{filter=b.dataset.shopCategory;render()});
  host.querySelector('#shop-near').onclick=()=>{locationFilter='飯店附近／阿美橫町';filter='全部';search='';render()};host.querySelector('#shop-airport').onclick=()=>{locationFilter='成田機場 T2';filter='全部';search='';render()};
