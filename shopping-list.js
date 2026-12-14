@@ -52,6 +52,8 @@ PRODUCT_PAGES.jp18='https://www.canmake.com/item/detail/munyutto-highlighter/';
 PRODUCT_PAGES.rec15='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901008317816';
 Object.assign(DEFAULT.find(x=>x.id==='rec8'),{price:170,note:'原味12入，松本清非會員網路含稅參考價¥170；實體庫存待確認。'});
 PRODUCT_PAGES.rec8='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901360353606';
+Object.assign(DEFAULT.find(x=>x.id==='rec9'),{price:170,jp:'じゃがりこ サラダ 57g',note:'沙拉口味57g，松本清網路含稅參考價¥170；實體庫存待確認。'});
+PRODUCT_PAGES.rec9='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901330578909';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
