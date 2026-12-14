@@ -44,6 +44,7 @@ Object.assign(DEFAULT.find(x=>x.id==='rec23'),{price:1628,jp:'メラノCC 薬用
 PRODUCT_PAGES.rec23='https://www.shop.rohto.co.jp/category/skincare/melanocc/168583.html';
 Object.assign(DEFAULT.find(x=>x.id==='rec24'),{price:2508,jp:'アネッサ パーフェクトUV スキンケアジェル NB 90g',note:'NB 90g 松本清網路含稅參考價，實體庫存待確認。'});
 PRODUCT_PAGES.rec24='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4909978228545';
+IMAGES.rec23='https://onecosme.jp/storage/cosme/89271/0d5de59c0525ba5c4c7665f6679d42e6.webp';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
