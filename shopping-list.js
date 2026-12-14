@@ -48,6 +48,8 @@ IMAGES.rec23='https://onecosme.jp/storage/cosme/89271/0d5de59c0525ba5c4c7665f667
 Object.assign(DEFAULT.find(x=>x.id==='rec4'),{note:'ANA FESTA 成田T2大廳店（安檢前）；10入¥900、14入¥1350，含稅，庫存待確認。'});
 Object.assign(DEFAULT.find(x=>x.id==='rec5'),{note:'ANA FESTA 成田T2大廳店（安檢前）；4入¥691、8入¥1296、12入¥1944，含稅，庫存待確認。'});
 Object.assign(IMAGES,{"rec4":"https://www.anafesta.com/assets/images/products/23_0185_01.jpg","rec5":"https://www.anafesta.com/assets/images/products/23_0177_01.jpg","rec6":"https://www.anafesta.com/assets/images/products/23_0735_01.jpg"});
+PRODUCT_PAGES.jp18='https://www.canmake.com/item/detail/munyutto-highlighter/';
+PRODUCT_PAGES.rec15='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901008317816';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
