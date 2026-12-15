@@ -68,6 +68,10 @@ PRODUCT_PAGES.jp36='https://www.canmake.com/item/detail/clear-veil-setting-powde
 Object.assign(DEFAULT.find(x=>x.id==='rec11'),{price:213,jp:'ピュレグミ プレミアム シャインマスカットスパークリング 58g',note:'2026年10月新版58g，Yodobashi 含稅參考價¥213；含明膠，回台檢疫資格待確認，不列必買。實體庫存待確認。價格來源：https://www.yodobashi.com/product/100000001010208338/'});
 RECOMMEND.rec11=0;
 PRODUCT_PAGES.rec11='https://kanro.jp/products/15255776854384';
+Object.assign(DEFAULT.find(x=>x.id==='jp16'),{price:748,note:'10 透明藍色，修飾暗沉；品牌官方含稅價，實體庫存待確認。'});
+Object.assign(DEFAULT.find(x=>x.id==='jp17'),{price:660,note:'淺藍色30mL，控油與修飾暗沉；品牌官方及松本清網路含稅價，實體庫存待確認。'});
+PRODUCT_PAGES.jp16='https://www.cezanne.co.jp/lineup/4939553530084/';
+PRODUCT_PAGES.jp17='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4939553040972';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
