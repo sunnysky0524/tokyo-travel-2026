@@ -75,7 +75,7 @@ PRODUCT_PAGES.jp17='https://www.matsukiyococokara-online.com/store/catalog/produ
 // 2026-12-16: CANMAKE official price and product identification; original photo retained.
 Object.assign(DEFAULT.find(x=>x.id==='jp45'),{name:'CANMAKE Abloom 光澤蜜粉 01（一般版）',jp:'イルミネイティングフィニッシュパウダー ～Abloom～ 01',price:1034,note:'01 光澤妝效，官方含稅參考價；依原照片文字辨識系列，實體庫存待確認。'});
 Object.assign(DEFAULT.find(x=>x.id==='jp46'),{name:'CANMAKE Abloom 光澤蜜粉 01 mini',jp:'イルミネイティングフィニッシュパウダー ～Abloom～ mini 01',price:880,note:'01 ハイドレンジアガーデン，迷你版官方含稅價；實體庫存待確認。'});
-PRODUCT_PAGES.jp45='https://www.canmake.com/item/category/cat01_03/';
+PRODUCT_PAGES.jp45='https://www.canmake.com/item/detail/illuminating-finish-powder-abloom/';
 PRODUCT_PAGES.jp46='https://www.canmake.com/item/detail/illuminating-finish-powder-abloom-mini/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
