@@ -63,6 +63,8 @@ PRODUCT_PAGES.rec12='https://www.meiji.co.jp/products/chocolate/4902777260693.ht
 Object.assign(DEFAULT.find(x=>x.id==='rec13'),{jp:'冬のくちどけポッキー 2袋',price:251,note:'2026/10/6新版；7-11 含稅標價251.64日圓（單盒約251日圓）。同系列6袋版於12/14楽天マート零食榜第1名；非2袋版實食評分。實體庫存及消費者評價待確認。價格來源：https://www.sej.co.jp/products/a/item/321134'});
 RECOMMEND.rec13=0;
 PRODUCT_PAGES.rec13='https://www.glico.com/jp/product/chocolate/pocky/47944/';
+PRODUCT_PAGES.jp33='https://www.canmake.com/item/detail/poreless-airy-base/';
+PRODUCT_PAGES.jp36='https://www.canmake.com/item/detail/clear-veil-setting-powder/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
