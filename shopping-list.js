@@ -60,6 +60,9 @@ PRODUCT_PAGES.rec10='https://uha-cororo.jp/';
 Object.assign(DEFAULT.find(x=>x.id==='rec12'),{price:356,jp:'メルティーキッス プレミアムショコラ 52g',note:'2026冬季限定52g；Yodobashi 網路含稅參考價¥356。Mognavi 歷年系列222人實食5.3/7、回購意願93%；23℃以下保存，實體庫存待確認。評價來源：https://mognavi.jp/product/23271'});
 RECOMMEND.rec12=4;
 PRODUCT_PAGES.rec12='https://www.meiji.co.jp/products/chocolate/4902777260693.html';
+Object.assign(DEFAULT.find(x=>x.id==='rec13'),{jp:'冬のくちどけポッキー 2袋',price:251,note:'2026/10/6新版；7-11 含稅標價251.64日圓（單盒約251日圓）。同系列6袋版於12/14楽天マート零食榜第1名；非2袋版實食評分。實體庫存及消費者評價待確認。價格來源：https://www.sej.co.jp/products/a/item/321134'});
+RECOMMEND.rec13=0;
+PRODUCT_PAGES.rec13='https://www.glico.com/jp/product/chocolate/pocky/47944/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
