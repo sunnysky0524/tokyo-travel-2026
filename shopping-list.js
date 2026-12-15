@@ -65,6 +65,9 @@ RECOMMEND.rec13=0;
 PRODUCT_PAGES.rec13='https://www.glico.com/jp/product/chocolate/pocky/47944/';
 PRODUCT_PAGES.jp33='https://www.canmake.com/item/detail/poreless-airy-base/';
 PRODUCT_PAGES.jp36='https://www.canmake.com/item/detail/clear-veil-setting-powder/';
+Object.assign(DEFAULT.find(x=>x.id==='rec11'),{price:213,jp:'ピュレグミ プレミアム シャインマスカットスパークリング 58g',note:'2026年10月新版58g，Yodobashi 含稅參考價¥213；含明膠，回台檢疫資格待確認，不列必買。實體庫存待確認。價格來源：https://www.yodobashi.com/product/100000001010208338/'});
+RECOMMEND.rec11=0;
+PRODUCT_PAGES.rec11='https://kanro.jp/products/15255776854384';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
