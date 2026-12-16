@@ -77,6 +77,8 @@ Object.assign(DEFAULT.find(x=>x.id==='jp45'),{name:'CANMAKE Abloom 光澤蜜粉 
 Object.assign(DEFAULT.find(x=>x.id==='jp46'),{name:'CANMAKE Abloom 光澤蜜粉 01 mini',jp:'イルミネイティングフィニッシュパウダー ～Abloom～ mini 01',price:880,note:'01 ハイドレンジアガーデン，迷你版官方含稅價；實體庫存待確認。'});
 PRODUCT_PAGES.jp45='https://www.canmake.com/item/detail/illuminating-finish-powder-abloom/';
 PRODUCT_PAGES.jp46='https://www.canmake.com/item/detail/illuminating-finish-powder-abloom-mini/';
+PRODUCT_PAGES.jp25='https://www.cezanne.co.jp/lineup/4939553530251/';
+PRODUCT_PAGES.jp39='https://www.cezanne.co.jp/lineup/4939553042709/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
