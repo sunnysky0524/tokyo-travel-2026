@@ -47,6 +47,7 @@ PRODUCT_PAGES.rec24='https://www.matsukiyococokara-online.com/store/catalog/prod
 IMAGES.rec23='https://onecosme.jp/storage/cosme/89271/0d5de59c0525ba5c4c7665f6679d42e6.webp';
 Object.assign(DEFAULT.find(x=>x.id==='rec4'),{note:'ANA FESTA 成田T2大廳店（安檢前）；10入¥900、14入¥1350，含稅，庫存待確認。'});
 Object.assign(DEFAULT.find(x=>x.id==='rec5'),{note:'ANA FESTA 成田T2大廳店（安檢前）；4入¥691、8入¥1296、12入¥1944，含稅，庫存待確認。'});
+Object.assign(IMAGES,{"rec12":"https://www.meiji.co.jp/products/chocolate/assets/img/4902777260693.jpg","rec13":"https://www.glico.com/assets/images/large/%E3%80%90%E7%AB%8B%E4%BD%93%E7%94%BB%E5%83%8F%E3%80%912%E8%A2%8B_%E5%86%AC%E3%81%AE%E3%81%8F%E3%81%A1%E3%81%A9%E3%81%91%EF%BE%8E%EF%BD%9F%EF%BD%AF%EF%BD%B7%EF%BD%B0_20260610.jpg"});
 Object.assign(IMAGES,{"rec4":"https://www.anafesta.com/assets/images/products/23_0185_01.jpg","rec5":"https://www.anafesta.com/assets/images/products/23_0177_01.jpg","rec6":"https://www.anafesta.com/assets/images/products/23_0735_01.jpg"});
 PRODUCT_PAGES.jp18='https://www.canmake.com/item/detail/munyutto-highlighter/';
 PRODUCT_PAGES.rec15='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901008317816';
