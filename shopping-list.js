@@ -80,6 +80,7 @@ PRODUCT_PAGES.jp45='https://www.canmake.com/item/detail/illuminating-finish-powd
 PRODUCT_PAGES.jp46='https://www.canmake.com/item/detail/illuminating-finish-powder-abloom-mini/';
 PRODUCT_PAGES.jp25='https://www.cezanne.co.jp/lineup/4939553530251/';
 PRODUCT_PAGES.jp39='https://www.cezanne.co.jp/lineup/4939553042709/';
+IMAGES.rec8="https://www.bourbon.co.jp/product_file/file/35360-04_%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9F%E3%83%8B%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E6%96%9C.jpg";
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
