@@ -87,7 +87,7 @@ function load(){
  if(stored)stored=stored.filter(x=>!retired.has(x?.id)||x.bought);
  if(!stored)return df.filter(x=>!omit.has(x.id));
  const ids=new Set(stored.map(x=>x?.id));
- return [...df.filter(x=>!omit.has(x.id)&&!ids.has(x.id)),...stored.filter(x=>x&&typeof x.id==='string'&&!omit.has(x.id)).map(x=>({...df.find(d=>d.id===x.id),...x,...(!x.price&&df.find(d=>d.id===x.id)?.price?{price:df.find(d=>d.id===x.id).price}:{})}))].slice(0,200);
+ return [...df.filter(x=>!omit.has(x.id)&&!ids.has(x.id)),...stored.filter(x=>x&&typeof x.id==='string'&&!omit.has(x.id)).map(x=>({...df.find(d=>d.id===x.id),...x,...((x.price==null||(x.price===0&&!x.priceEdited&&!x.bought))&&df.find(d=>d.id===x.id)?.price?{price:df.find(d=>d.id===x.id).price}:{})}))].slice(0,200);
 }
 let items=load(),filter='全部',locationFilter='全部',sortMode='default',hideBought=false,search='',onlyMissing=false,urls=[],dbPromise=null;
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
@@ -206,7 +206,7 @@ function render(){try{
   card.querySelector('[data-shop-copy]').onclick=async()=>{const t=item.jp||item.name;try{await navigator.clipboard.writeText(t);alert('已複製日文名稱')}catch(_){prompt('請長按複製',t)}};
   card.querySelector('[data-shop-bought]').onchange=e=>{item.bought=e.target.checked;if(save())render()};
   card.querySelector('[data-shop-qty]').onchange=e=>{item.qty=Math.min(99,Math.max(1,Math.floor(+e.target.value||1)));if(save())render()};
-  card.querySelector('[data-shop-price]').onchange=e=>{item.price=Math.min(9999999,Math.max(0,Math.floor(+e.target.value||0)));if(save())render()};
+  card.querySelector('[data-shop-price]').onchange=e=>{item.price=Math.min(9999999,Math.max(0,Math.floor(+e.target.value||0)));item.priceEdited=true;if(save())render()};
   card.querySelector('[data-shop-upload]').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{await photoPut(id,await reducePhoto(f));render()}catch(error){alert('照片儲存失敗：'+error.message)}};
   card.querySelector('[data-shop-remove-photo]').onclick=async()=>{if(!confirm('清除此商品的個人照片？官方商品圖會保留。'))return;try{await photoDelete(id);render()}catch(error){alert('清除失敗：'+error.message)}};
   card.querySelector('[data-shop-delete]').onclick=()=>{if(!confirm('刪除「'+item.name+'」？'))return;try{const a=JSON.parse(localStorage.getItem(DELETED_KEY)||'[]');if(!a.includes(id))a.push(id);localStorage.setItem(DELETED_KEY,JSON.stringify(a))}catch(_){}items=items.filter(x=>x.id!==id);if(save())render()};
