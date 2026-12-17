@@ -83,6 +83,10 @@ PRODUCT_PAGES.jp39='https://www.cezanne.co.jp/lineup/4939553042709/';
 IMAGES.rec8="https://www.bourbon.co.jp/product_file/file/35360-04_%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9F%E3%83%8B%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E6%96%9C.jpg";
 PRODUCT_PAGES.jp19='https://www.canmake.com/item/detail/marshmallow-finish-powder-abloom/';
 PRODUCT_PAGES.jp34='https://www.cezanne.co.jp/lineup/4939553530299/';
+// 2026-12-17: verified retailer prices and product pages.
+Object.assign(DEFAULT.find(x=>x.id==='jp02'),{price:1405,note:'10g，松本清非會員網路含稅參考價；保濕及預防色斑，不改善凹凸痘疤，實體庫存待確認。'});
+Object.assign(DEFAULT.find(x=>x.id==='jp04'),{price:935,note:'7g，松本清網路含稅參考價；足部止汗除臭，實體庫存待確認。'});
+Object.assign(PRODUCT_PAGES,{jp02:'https://www.kobayashi.co.jp/seihin/an_nc/',jp04:'https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4971825016599',jp08:'https://www.kabaya.co.jp/products/catalog/ramune/2110.html'});
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
