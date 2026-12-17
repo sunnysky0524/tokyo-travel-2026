@@ -91,6 +91,9 @@ PRODUCT_PAGES.jp28='https://www.refa.net/item/refa_heart_comb_aira/';
 Object.assign(DEFAULT.find(x=>x.id==='jp28'),{note:'一般色官方含稅¥2970；絲光色及M系列¥3300，實體庫存待確認。'});
 PRODUCT_PAGES.rec20='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4580794012282';
 PRODUCT_PAGES.rec21='https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4580794012565';
+// 2026-12-18: manufacturer and Matsukiyo reference price.
+Object.assign(DEFAULT.find(x=>x.id==='jp15'),{price:1540,note:'12mL，樂敦官方及松本清網路含稅參考價；裸眼及隱形眼鏡配戴時適用，請依說明書使用，實體庫存待確認。'});
+PRODUCT_PAGES.jp15='https://cocoapi.rohto.com/rohto-meme/eyedrop/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
