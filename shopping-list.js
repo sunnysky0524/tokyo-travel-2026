@@ -87,6 +87,8 @@ PRODUCT_PAGES.jp34='https://www.cezanne.co.jp/lineup/4939553530299/';
 Object.assign(DEFAULT.find(x=>x.id==='jp02'),{price:1405,note:'10g，松本清非會員網路含稅參考價；保濕及預防色斑，不改善凹凸痘疤，實體庫存待確認。'});
 Object.assign(DEFAULT.find(x=>x.id==='jp04'),{price:935,note:'7g，松本清網路含稅參考價；足部止汗除臭，實體庫存待確認。'});
 Object.assign(PRODUCT_PAGES,{jp02:'https://www.kobayashi.co.jp/seihin/an_nc/',jp04:'https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4971825016599',jp08:'https://www.kabaya.co.jp/products/catalog/ramune/2110.html'});
+PRODUCT_PAGES.jp28='https://www.refa.net/item/refa_heart_comb_aira/';
+Object.assign(DEFAULT.find(x=>x.id==='jp28'),{note:'一般色官方含稅¥2970；絲光色及M系列¥3300，實體庫存待確認。'});
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
