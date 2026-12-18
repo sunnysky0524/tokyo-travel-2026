@@ -94,6 +94,10 @@ PRODUCT_PAGES.rec21='https://www.matsukiyococokara-online.com/store/catalog/prod
 // 2026-12-18: manufacturer and Matsukiyo reference price.
 Object.assign(DEFAULT.find(x=>x.id==='jp15'),{price:1540,note:'12mL，樂敦官方及松本清網路含稅參考價；裸眼及隱形眼鏡配戴時適用，請依說明書使用，實體庫存待確認。'});
 PRODUCT_PAGES.jp15='https://cocoapi.rohto.com/rohto-meme/eyedrop/';
+// 2026-12-18: verified manufacturer reference pages.
+Object.assign(DEFAULT.find(x=>x.id==='rec25'),{jp:'dプログラム モイストケア ローション EX 125mL',price:3300,note:'現行EX版125mL，資生堂及松本清含稅參考價¥3300；補充包110mL ¥2860，實體庫存待確認。'});
+PRODUCT_PAGES.rec25='https://www.shiseido.co.jp/dprogram/product/lotion_emulsion/moisturing_lotion/';
+PRODUCT_PAGES.jp43='https://salonia.jp/product/hair/dryerbrush/kassacomb/';
 const df=DEFAULT.map(x=>({...x}));
 function load(){
  let stored=null,deleted=[];
